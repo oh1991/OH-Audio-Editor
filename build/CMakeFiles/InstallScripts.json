@@ -1,0 +1,16 @@
+{
+	"InstallScripts" : 
+	[
+		"E:/dev/codex/OH Audio Editor/build/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/source/vst/interappaudio/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/audiohost/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/editorhost/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/inspectorapp/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-utilities/cmake_install.cmake",
+		"E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

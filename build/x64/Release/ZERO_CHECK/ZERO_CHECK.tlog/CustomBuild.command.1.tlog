@@ -1,0 +1,10 @@
+^E:\DEV\CODEX\OH AUDIO EDITOR\BUILD\CMAKEFILES\BF61F104A5400110F83DD9C7E1BB6F3D\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SE:/dev/codex/OH Audio Editor" "-BE:/dev/codex/OH Audio Editor/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "E:/dev/codex/OH Audio Editor/build/OH_Audio_Editor.slnx"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

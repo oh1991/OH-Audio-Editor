@@ -1,0 +1,46 @@
+EJECUCIÓN PORTABLE
+==================
+
+Ejecuta "OH Audio Editor.exe". No se requiere instalación.
+
+Versión 1.1.0: Herramientas incorpora conversión por lotes, edición real de metadatos y un administrador aislado de complementos VST2/VST3. El panel Un toque usa el atajo U. Ajuste general, Ecualizador, Echo y Reverb incorporan el mismo gestor completo de presets.
+
+Conserva la subcarpeta "tools", "SoundTouch.dll" y "OH Plugin Worker.exe" junto al EXE: contienen los motores necesarios para importar, exportar, procesar audio, modificar velocidad/tono y alojar complementos sin comprometer el proceso principal. La configuración general se guarda en "settings.ini" dentro de esta misma carpeta. La geometría se escribe en una clave HKCU exclusiva para esta carpeta y también en ese archivo, por lo que viaja al copiar el portable sin interferir con otras copias.
+
+Formatos comprobados para importar y exportar:
+MP3, MP4, WAV, WMA, M4A, M4B, OGG, OPUS, FLAC, AAC, GSM, VOX, RAW, RSS y AMR.
+
+RAW: PCM float32 little-endian, 48 kHz, estéreo.
+Guardar audio como y Guardar selección como: el selector Atributos, debajo del tipo de archivo, permite elegir calidad, profundidad, frecuencia y canales según el formato. Guardar conserva los atributos usados en la sesión del documento.
+Al cortar, eliminar, pegar, deshacer o rehacer, la vista horizontal se ajusta inmediatamente a la nueva duración.
+VOX: Dialogic ADPCM, 8 kHz, mono.
+RSS: al exportar crea un RSS UTF-8 y un MP3 con el mismo nombre base; al importar lee enclosure en UTF-8, UTF-16LE o Windows-1252.
+
+Controles esenciales:
+- Espacio: reproducir/pausa. Esc: detener.
+- F1: reproducir desde el principio. F2: reproducir desde el inicio de la selección activa.
+- 1–9/0: mostrar u ocultar el panel que ocupa esa posición. Los números se actualizan al reordenar.
+- U: mostrar u ocultar el panel Un toque. También entra en el historial de los tres botones recientes.
+- R: mostrar u ocultar el panel Reordenar. Al abrirlo entra en el historial de los tres botones recientes y desplaza al más antiguo.
+- Arrastrar con botón primario: seleccionar.
+- Clic secundario: menú de edición contextual.
+- Ctrl+A/Z/Y/X/C/V: selección total, deshacer, rehacer, cortar, copiar y pegar.
+- Ctrl+Mayús+V: pegar en una ventana nueva.
+- Ctrl+Alt+S: guardar selección como.
+- Mayús+A: zoom a la selección o, si no existe una selección, ver todo.
+- Rueda: acercar o alejar. Mayús+rueda: desplazamiento horizontal.
+- Ctrl+clic primario: reproducir desde el punto pulsado, conservándolo como posición del cursor.
+- Mayús+clic primario: fijar o mover el borde izquierdo; sin selección previa, extender hasta el final.
+- Mayús+clic secundario: fijar o mover el borde derecho; sin selección previa, extender desde el inicio.
+- Repetir: pone en bucle cualquier región seleccionada; si la reproducción comienza antes, el tramo previo se escucha una vez y el bucle se activa al entrar en la selección.
+
+Los efectos de los paneles de tiempo real se escuchan inmediatamente y cada uno conserva su propio estado Activo/Bypass. Reset se habilita sólo al existir valores modificados y restaura únicamente el panel visible. El ecualizador ofrece Master 0–100% y bandas 31, 62, 125, 250, 500, 1K, 2K, 4K, 8K y 16K en ±12 dB. Ajuste general, Ecualizador, Echo y Reverb incluyen un selector superior de presets; `+` guarda la configuración actual, `-` elimina el seleccionado y `▼` permite Importar, Exportar o Exportar todos como un único archivo portable. Velocidad conserva el tono y Tono conserva la duración. El botón global "Aplicar" consolida en el archivo o selección los controles modificados de los paneles que no estén bypassados.
+
+Abrir, guardar, aplicar efectos, velocidad/tono y VST muestran una mini ventana de progreso con porcentaje y botón Cancelar. Su posición y tamaño, igual que los del diálogo para nombrar presets y los selectores de importación/exportación, se recuerdan entre sesiones.
+
+Herramientas:
+- Conversión por lotes: agrega varios archivos o carpetas, selecciona WAV, MP3, FLAC, M4A/AAC, OGG, Opus, WMA o AAC y elige la carpeta de destino. Conserva metadatos y no reemplaza archivos existentes.
+- Editar metadatos: lee y escribe título, artista, álbum, artista del álbum, compositor, género, fecha, pista, comentario y copyright sin recodificar el audio.
+- Procesar con complemento VST: busca recursivamente DLL y paquetes VST3, identifica VST2/VST3, omite módulos internos y abre la interfaz nativa antes de aplicar. Cada plugin se carga en "OH Plugin Worker.exe"; si falla, el documento original y el editor permanecen intactos. Se procesa la selección activa o, si no existe, todo el audio.
+
+Licencias de terceros: consulta la carpeta "licenses".

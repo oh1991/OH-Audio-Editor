@@ -1,0 +1,39 @@
+#include "resource.h"
+#include <windows.h>
+
+IDI_APP ICON "ohaudioeditor.ico"
+
+IDD_AUDIO_ATTRIBUTES DIALOGEX 0, 0, 300, 30
+STYLE WS_CHILD | WS_VISIBLE | DS_CONTROL | DS_SETFONT
+FONT 9, "Segoe UI"
+BEGIN
+ LTEXT "Atributos:", IDC_AUDIO_ATTRIBUTES_LABEL, 7, 6, 62, 12
+ COMBOBOX IDC_AUDIO_ATTRIBUTES, 70, 3, 223, 170, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "CompanyName", "CarValSoft"
+   VALUE "LegalCopyright", "CarValSoft"
+   VALUE "FileDescription", "OH Audio Editor"
+   VALUE "FileVersion", "1.1.0"
+   VALUE "InternalName", "OH Audio Editor"
+   VALUE "OriginalFilename", "OH Audio Editor.exe"
+   VALUE "ProductName", "OH Audio Editor"
+   VALUE "ProductVersion", "1.1.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

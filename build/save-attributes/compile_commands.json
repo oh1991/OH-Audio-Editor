@@ -1,0 +1,806 @@
+[
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\AAFilter.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\AAFilter.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/AAFilter.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/AAFilter.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\BPMDetect.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\BPMDetect.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/BPMDetect.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/BPMDetect.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\cpu_detect_x86.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\cpu_detect_x86.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/cpu_detect_x86.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/cpu_detect_x86.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\FIFOSampleBuffer.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\FIFOSampleBuffer.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/FIFOSampleBuffer.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/FIFOSampleBuffer.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\FIRFilter.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\FIRFilter.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/FIRFilter.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/FIRFilter.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateCubic.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateCubic.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/InterpolateCubic.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/InterpolateCubic.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateLinear.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateLinear.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/InterpolateLinear.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/InterpolateLinear.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateShannon.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\InterpolateShannon.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/InterpolateShannon.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/InterpolateShannon.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\mmx_optimized.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\mmx_optimized.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/mmx_optimized.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/mmx_optimized.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\PeakFinder.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\PeakFinder.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/PeakFinder.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/PeakFinder.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\RateTransposer.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\RateTransposer.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/RateTransposer.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/RateTransposer.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\SoundTouch.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\SoundTouch.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/SoundTouch.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/SoundTouch.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\sse_optimized.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\sse_optimized.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/sse_optimized.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/sse_optimized.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DSOUNDTOUCH_FLOAT_SAMPLES -DSoundTouch_EXPORTS -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /O2 /fp:fast /FoCMakeFiles\\SoundTouch.dir\\third_party\\soundtouch\\source\\SoundTouch\\TDStretch.cpp.obj /FdCMakeFiles\\SoundTouch.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\soundtouch\\source\\SoundTouch\\TDStretch.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/soundtouch/source/SoundTouch/TDStretch.cpp",
+  "output": "CMakeFiles/SoundTouch.dir/third_party/soundtouch/source/SoundTouch/TDStretch.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\OH_Audio_Editor.dir\\src\\main.cpp.obj /FdCMakeFiles\\OH_Audio_Editor.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\main.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/main.cpp",
+  "output": "CMakeFiles/OH_Audio_Editor.dir/src/main.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\OH_Audio_Editor.dir\\src\\audio_document.cpp.obj /FdCMakeFiles\\OH_Audio_Editor.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\audio_document.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/audio_document.cpp",
+  "output": "CMakeFiles/OH_Audio_Editor.dir/src/audio_document.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\OH_Audio_Editor.dir\\src\\audio_engine.cpp.obj /FdCMakeFiles\\OH_Audio_Editor.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\audio_engine.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/audio_engine.cpp",
+  "output": "CMakeFiles/OH_Audio_Editor.dir/src/audio_engine.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\OH_Audio_Editor.dir\\src\\tools_dialogs.cpp.obj /FdCMakeFiles\\OH_Audio_Editor.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\tools_dialogs.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/tools_dialogs.cpp",
+  "output": "CMakeFiles/OH_Audio_Editor.dir/src/tools_dialogs.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++17 -MT /utf-8 /W4 /permissive- /EHsc -DRELEASE=1 /FoCMakeFiles\\OH_Plugin_Worker.dir\\src\\plugin_worker.cpp.obj /FdCMakeFiles\\OH_Plugin_Worker.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\plugin_worker.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/plugin_worker.cpp",
+  "output": "CMakeFiles/OH_Plugin_Worker.dir/src/plugin_worker.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++17 -MT /utf-8 /W4 /permissive- /EHsc -DRELEASE=1 /FoCMakeFiles\\OH_Plugin_Worker.dir\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\module_win32.cpp.obj /FdCMakeFiles\\OH_Plugin_Worker.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\module_win32.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/module_win32.cpp",
+  "output": "CMakeFiles/OH_Plugin_Worker.dir/third_party/vst3sdk/public.sdk/source/vst/hosting/module_win32.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++17 -MT /utf-8 /W4 /permissive- /EHsc -DRELEASE=1 /FoCMakeFiles\\OH_Plugin_Worker.dir\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\plugprovider.cpp.obj /FdCMakeFiles\\OH_Plugin_Worker.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\plugprovider.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/plugprovider.cpp",
+  "output": "CMakeFiles/OH_Plugin_Worker.dir/third_party/vst3sdk/public.sdk/source/vst/hosting/plugprovider.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\export_profiles_test.dir\\tests\\export_profiles.cpp.obj /FdCMakeFiles\\export_profiles_test.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\tests\\export_profiles.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/tests/export_profiles.cpp",
+  "output": "CMakeFiles/export_profiles_test.dir/tests/export_profiles.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\export_profiles_test.dir\\src\\audio_document.cpp.obj /FdCMakeFiles\\export_profiles_test.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\audio_document.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/audio_document.cpp",
+  "output": "CMakeFiles/export_profiles_test.dir/src/audio_document.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\audio_smoke.dir\\tests\\audio_smoke.cpp.obj /FdCMakeFiles\\audio_smoke.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\tests\\audio_smoke.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/tests/audio_smoke.cpp",
+  "output": "CMakeFiles/audio_smoke.dir/tests/audio_smoke.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\audio_smoke.dir\\src\\audio_document.cpp.obj /FdCMakeFiles\\audio_smoke.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\audio_document.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/audio_document.cpp",
+  "output": "CMakeFiles/audio_smoke.dir/src/audio_document.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\playback_stress.dir\\tests\\playback_stress.cpp.obj /FdCMakeFiles\\playback_stress.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\tests\\playback_stress.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/tests/playback_stress.cpp",
+  "output": "CMakeFiles/playback_stress.dir/tests/playback_stress.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -DNOMINMAX -DUNICODE -DWIN32_LEAN_AND_MEAN -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include -external:IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\MINIAU~1 -external:W0 /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\playback_stress.dir\\src\\audio_engine.cpp.obj /FdCMakeFiles\\playback_stress.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\src\\audio_engine.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/src/audio_engine.cpp",
+  "output": "CMakeFiles/playback_stress.dir/src/audio_engine.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP  -IC:\\dev\\codex\\OHAUDI~1\\src -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\SOUNDT~1\\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\realtime_effects_test.dir\\tests\\realtime_effects.cpp.obj /FdCMakeFiles\\realtime_effects_test.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\tests\\realtime_effects.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/tests/realtime_effects.cpp",
+  "output": "CMakeFiles/realtime_effects_test.dir/tests/realtime_effects.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP  -IC:\\dev\\codex\\OHAUDI~1\\src /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT /utf-8 /W4 /permissive- /EHsc /FoCMakeFiles\\equalizer_test.dir\\tests\\equalizer_test.cpp.obj /FdCMakeFiles\\equalizer_test.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\tests\\equalizer_test.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/tests/equalizer_test.cpp",
+  "output": "CMakeFiles/equalizer_test.dir/tests/equalizer_test.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\baseiids.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\baseiids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/baseiids.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/baseiids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fbuffer.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fbuffer.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fbuffer.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fbuffer.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fdebug.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fdebug.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fdebug.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fdebug.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fdynlib.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fdynlib.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fdynlib.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fdynlib.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fobject.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fobject.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fobject.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fobject.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fstreamer.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fstreamer.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fstreamer.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fstreamer.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\fstring.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\fstring.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/fstring.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/fstring.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\timer.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\timer.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/timer.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/timer.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\source\\updatehandler.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\source\\updatehandler.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/source/updatehandler.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/source/updatehandler.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\thread\\source\\fcondition.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\thread\\source\\fcondition.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/thread/source/fcondition.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/thread/source/fcondition.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\base.dir\\base\\thread\\source\\flock.cpp.obj /FdCMakeFiles\\base.dir\\base.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\base\\thread\\source\\flock.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/base/thread/source/flock.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/base.dir/base/thread/source/flock.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT /FoCMakeFiles\\pluginterfaces.dir\\pluginterfaces\\base\\conststringtable.cpp.obj /FdCMakeFiles\\pluginterfaces.dir\\pluginterfaces.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\pluginterfaces\\base\\conststringtable.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/pluginterfaces/base/conststringtable.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/conststringtable.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT /FoCMakeFiles\\pluginterfaces.dir\\pluginterfaces\\base\\coreiids.cpp.obj /FdCMakeFiles\\pluginterfaces.dir\\pluginterfaces.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\pluginterfaces\\base\\coreiids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/pluginterfaces/base/coreiids.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/coreiids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT /FoCMakeFiles\\pluginterfaces.dir\\pluginterfaces\\base\\funknown.cpp.obj /FdCMakeFiles\\pluginterfaces.dir\\pluginterfaces.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\pluginterfaces\\base\\funknown.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/pluginterfaces/base/funknown.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/funknown.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT /FoCMakeFiles\\pluginterfaces.dir\\pluginterfaces\\base\\ustring.cpp.obj /FdCMakeFiles\\pluginterfaces.dir\\pluginterfaces.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\pluginterfaces\\base\\ustring.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/pluginterfaces/base/ustring.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/pluginterfaces.dir/pluginterfaces/base/ustring.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\commoniids.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\commoniids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/commoniids.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commoniids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\commonstringconvert.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\commonstringconvert.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/commonstringconvert.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/commonstringconvert.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\openurl.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\openurl.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/openurl.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/openurl.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\systemclipboard_linux.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\systemclipboard_linux.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/systemclipboard_linux.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_linux.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\systemclipboard_win32.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\systemclipboard_win32.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/systemclipboard_win32.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/systemclipboard_win32.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\threadchecker_linux.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\threadchecker_linux.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/threadchecker_linux.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_linux.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\threadchecker_win32.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\threadchecker_win32.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/threadchecker_win32.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/threadchecker_win32.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\common\\readfile.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\readfile.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/readfile.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/common/readfile.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_common.dir\\public.sdk\\source\\vst\\vstpresetfile.cpp.obj /FdCMakeFiles\\sdk_common.dir\\sdk_common.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstpresetfile.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstpresetfile.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_common.dir/public.sdk/source/vst/vstpresetfile.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\connectionproxy.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\connectionproxy.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/connectionproxy.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/connectionproxy.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\eventlist.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\eventlist.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/eventlist.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/eventlist.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\hostclasses.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\hostclasses.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/hostclasses.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/hostclasses.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\module.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\module.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/module.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/module.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\parameterchanges.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\parameterchanges.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/parameterchanges.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/parameterchanges.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\pluginterfacesupport.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\pluginterfacesupport.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/pluginterfacesupport.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/pluginterfacesupport.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\hosting\\processdata.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\processdata.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/processdata.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/hosting/processdata.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\utility\\stringconvert.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\stringconvert.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/stringconvert.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/utility/stringconvert.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk_hosting.dir\\public.sdk\\source\\vst\\vstinitiids.cpp.obj /FdCMakeFiles\\sdk_hosting.dir\\sdk_hosting.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstinitiids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstinitiids.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk_hosting.dir/public.sdk/source/vst/vstinitiids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\common\\pluginview.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\pluginview.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/pluginview.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/common/pluginview.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\main\\pluginfactory.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\main\\pluginfactory.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/main/pluginfactory.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/main/pluginfactory.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\main\\moduleinit.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\main\\moduleinit.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/main/moduleinit.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/main/moduleinit.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\utility\\dataexchange.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\dataexchange.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/dataexchange.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/dataexchange.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\utility\\stringconvert.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\stringconvert.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/stringconvert.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/stringconvert.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\utility\\systemtime.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\systemtime.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/systemtime.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/systemtime.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\utility\\testing.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\testing.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/testing.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/testing.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\utility\\vst2persistence.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\vst2persistence.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/vst2persistence.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/utility/vst2persistence.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstaudioeffect.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstaudioeffect.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstaudioeffect.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstaudioeffect.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstbus.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstbus.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstbus.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstbus.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstcomponent.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstcomponent.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstcomponent.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponent.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstcomponentbase.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstcomponentbase.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstcomponentbase.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstcomponentbase.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vsteditcontroller.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vsteditcontroller.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vsteditcontroller.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vsteditcontroller.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstinitiids.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstinitiids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstinitiids.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstinitiids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstnoteexpressiontypes.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstnoteexpressiontypes.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstnoteexpressiontypes.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstnoteexpressiontypes.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstparameters.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstparameters.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstparameters.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstparameters.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\sdk.dir\\public.sdk\\source\\vst\\vstrepresentation.cpp.obj /FdCMakeFiles\\sdk.dir\\sdk.pdb /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\vstrepresentation.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/vstrepresentation.cpp",
+  "output": "third_party/vst3sdk/CMakeFiles/sdk.dir/public.sdk/source/vst/vstrepresentation.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\common\\memorystream.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\common\\memorystream.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/common/memorystream.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/common/memorystream.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\main\\moduleinit.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\main\\moduleinit.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/main/moduleinit.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/main/moduleinit.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\moduleinfo\\moduleinfoparser.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\moduleinfo\\moduleinfoparser.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/moduleinfo/moduleinfoparser.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\connectionproxytest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\connectionproxytest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/connectionproxytest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/connectionproxytest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\eventlisttest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\eventlisttest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/eventlisttest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/eventlisttest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\hostclassestest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\hostclassestest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/hostclassestest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/hostclassestest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\miditovsttest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\miditovsttest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/miditovsttest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/miditovsttest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\parameterchangestest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\parameterchangestest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/parameterchangestest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/parameterchangestest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\pluginterfacesupporttest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\pluginterfacesupporttest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/pluginterfacesupporttest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/pluginterfacesupporttest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\test\\processdatatest.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\test\\processdatatest.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/test/processdatatest.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/test/processdatatest.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\plugprovider.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\plugprovider.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/plugprovider.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/plugprovider.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\busactivation.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\busactivation.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/busactivation.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/busactivation.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\busconsistency.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\busconsistency.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/busconsistency.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/busconsistency.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\businvalidindex.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\businvalidindex.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/businvalidindex.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/businvalidindex.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\checkaudiobusarrangement.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\checkaudiobusarrangement.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/checkaudiobusarrangement.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/checkaudiobusarrangement.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\scanbusses.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\scanbusses.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/scanbusses.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/scanbusses.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\bus\\sidechainarrangement.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\bus\\sidechainarrangement.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/bus/sidechainarrangement.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/bus/sidechainarrangement.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\editorclasses.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\editorclasses.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/editorclasses.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/editorclasses.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\midilearn.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\midilearn.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/midilearn.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/midilearn.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\midimapping.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\midimapping.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/midimapping.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/midimapping.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\plugcompat.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\plugcompat.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/plugcompat.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/plugcompat.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\scanparameters.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\scanparameters.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/scanparameters.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/scanparameters.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\suspendresume.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\suspendresume.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/suspendresume.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/suspendresume.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\general\\terminit.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\general\\terminit.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/general/terminit.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/general/terminit.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\noteexpression\\keyswitch.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\noteexpression\\keyswitch.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/noteexpression/keyswitch.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/noteexpression/keyswitch.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\noteexpression\\noteexpression.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\noteexpression\\noteexpression.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/noteexpression/noteexpression.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/noteexpression/noteexpression.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\automation.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\automation.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/automation.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/automation.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\process.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\process.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/process.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/process.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\processcontextrequirements.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\processcontextrequirements.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/processcontextrequirements.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/processcontextrequirements.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\processformat.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\processformat.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/processformat.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/processformat.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\processinputoverwriting.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\processinputoverwriting.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/processinputoverwriting.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/processinputoverwriting.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\processtail.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\processtail.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/processtail.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/processtail.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\processthreaded.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\processthreaded.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/processthreaded.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/processthreaded.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\silenceflags.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\silenceflags.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/silenceflags.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/silenceflags.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\silenceprocessing.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\silenceprocessing.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/silenceprocessing.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/silenceprocessing.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\speakerarrangement.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\speakerarrangement.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/speakerarrangement.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/speakerarrangement.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\processing\\variableblocksize.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\processing\\variableblocksize.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/processing/variableblocksize.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/processing/variableblocksize.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\state\\bypasspersistence.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\state\\bypasspersistence.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/state/bypasspersistence.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/state/bypasspersistence.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\state\\invalidstatetransition.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\state\\invalidstatetransition.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/state/invalidstatetransition.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/state/invalidstatetransition.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\state\\repeatidenticalstatetransition.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\state\\repeatidenticalstatetransition.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/state/repeatidenticalstatetransition.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/state/repeatidenticalstatetransition.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\state\\validstatetransition.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\state\\validstatetransition.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/state/validstatetransition.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/state/validstatetransition.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\testbase.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\testbase.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/testbase.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/testbase.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\unit\\checkunitstructure.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\unit\\checkunitstructure.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/unit/checkunitstructure.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/unit/checkunitstructure.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\unit\\scanprograms.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\unit\\scanprograms.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/unit/scanprograms.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/unit/scanprograms.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\unit\\scanunits.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\unit\\scanunits.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/unit/scanunits.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/unit/scanunits.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\testsuite\\vsttestsuite.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\testsuite\\vsttestsuite.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/testsuite/vsttestsuite.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/testsuite/vsttestsuite.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\utility\\testing.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\utility\\testing.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/utility/testing.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/utility/testing.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\source\\main.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\samples\\vst-hosting\\validator\\source\\main.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/source/main.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/source/main.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\source\\usediids.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\samples\\vst-hosting\\validator\\source\\usediids.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/source/usediids.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/source/usediids.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\source\\validator.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\samples\\vst-hosting\\validator\\source\\validator.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/source/validator.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/source/validator.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\validator.dir\\__\\__\\__\\source\\vst\\hosting\\module_win32.cpp.obj /FdCMakeFiles\\validator.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\module_win32.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/module_win32.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/validator.dir/__/__/__/source/vst/hosting/module_win32.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\moduleinfotool.dir\\source\\main.cpp.obj /FdCMakeFiles\\moduleinfotool.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\samples\\vst-utilities\\moduleinfotool\\source\\main.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/source/main.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/source/main.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\moduleinfotool.dir\\__\\__\\__\\source\\vst\\moduleinfo\\moduleinfocreator.cpp.obj /FdCMakeFiles\\moduleinfotool.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\moduleinfo\\moduleinfocreator.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfocreator.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/__/__/__/source/vst/moduleinfo/moduleinfocreator.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\moduleinfotool.dir\\__\\__\\__\\source\\vst\\moduleinfo\\moduleinfoparser.cpp.obj /FdCMakeFiles\\moduleinfotool.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\moduleinfo\\moduleinfoparser.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/moduleinfo/moduleinfoparser.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/__/__/__/source/vst/moduleinfo/moduleinfoparser.cpp.obj"
+},
+{
+  "directory": "C:/dev/codex/OH Audio Editor/build/save-attributes/third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool",
+  "command": "\"C:\\codex\\OH Audio Editor Build Tools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\"  /nologo /TP -D_CRT_SECURE_NO_WARNINGS -D_UNICODE -IC:\\dev\\codex\\OHAUDI~1\\THIRD_~1\\vst3sdk /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG -std:c++20 -MT -DSMTG_RENAME_ASSERT=1 /W3 /Zc:__cplusplus /fp:fast /Oi /Ot /GF /EHa /Oy /MP /wd6031 /wd6308 /wd6330 /wd6385 /wd6386 /wd28125 /wd28251 /MT -DRELEASE=1 /FoCMakeFiles\\moduleinfotool.dir\\__\\__\\__\\source\\vst\\hosting\\module_win32.cpp.obj /FdCMakeFiles\\moduleinfotool.dir\\ /FS -c \"C:\\dev\\codex\\OH Audio Editor\\third_party\\vst3sdk\\public.sdk\\source\\vst\\hosting\\module_win32.cpp\"",
+  "file": "C:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/source/vst/hosting/module_win32.cpp",
+  "output": "third_party/vst3sdk/public.sdk/samples/vst-utilities/moduleinfotool/CMakeFiles/moduleinfotool.dir/__/__/__/source/vst/hosting/module_win32.cpp.obj"
+}
+]

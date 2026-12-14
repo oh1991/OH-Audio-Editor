@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ResolveNugetPackages>false</ResolveNugetPackages>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D8C0C2D7-EEA8-335D-9A03-0D71831B2551}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>ALL_BUILD</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Utility</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/dev/codex/OH Audio Editor/third_party/vst3sdk/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SE:/dev/codex/OH Audio Editor" "-BE:/dev/codex/OH Audio Editor/build" --check-stamp-file "E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeCInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeLanguageInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeParseArguments.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakePrintHelpers.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CheckLanguage.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CheckSourceCompiles.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Linker\MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Linker\MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Windows-MSVC.cmake;E:\dev\codex\OH Audio Editor\build\CMakeFiles\4.3.1-msvc1\CMakeCCompiler.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AAXSupport.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddCommonOptions.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddSMTGLibrary.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddVST3Library.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddVST3Options.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Bundle.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CodeSign.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_ConfigureCmakeGenerator.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CoreAudioSupport.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CustomModuleTarget.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_DetectPlatform.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_ExportedSymbols.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_FindJack.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Global.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PlatformIOS.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PlatformToolset.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Platform_Windows.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PrefixHeader.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_SetDebugExecutable.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_SetupVST3LibraryDefaultPath.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_UniversalBinary.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_VST3_SDK.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_VstGuiSupport.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/dev/codex/OH Audio Editor/third_party/vst3sdk/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SE:/dev/codex/OH Audio Editor" "-BE:/dev/codex/OH Audio Editor/build" --check-stamp-file "E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeCInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeLanguageInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakeParseArguments.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CMakePrintHelpers.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CheckLanguage.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\CheckSourceCompiles.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Compiler\MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\FindPackageMessage.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CMakeCLinkerInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Internal\CheckSourceCompiles.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Linker\MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Linker\MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Linker\Windows-MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Windows-MSVC-C.cmake;C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\share\cmake-4.3\Modules\Platform\Windows-MSVC.cmake;E:\dev\codex\OH Audio Editor\build\CMakeFiles\4.3.1-msvc1\CMakeCCompiler.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AAXSupport.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddCommonOptions.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddSMTGLibrary.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddVST3Library.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_AddVST3Options.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Bundle.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CodeSign.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_ConfigureCmakeGenerator.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CoreAudioSupport.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_CustomModuleTarget.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_DetectPlatform.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_ExportedSymbols.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_FindJack.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Global.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PlatformIOS.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PlatformToolset.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_Platform_Windows.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_PrefixHeader.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_SetDebugExecutable.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_SetupVST3LibraryDefaultPath.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_UniversalBinary.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_VST3_SDK.cmake;E:\dev\codex\OH Audio Editor\third_party\vst3sdk\cmake\modules\SMTG_VstGuiSupport.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\ZERO_CHECK.vcxproj">
+      <Project>{2E90A425-2EC9-30C0-8A4A-585573F2555C}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\base.vcxproj">
+      <Project>{825E0B06-22FA-34B9-8E0D-4E27A9663E11}</Project>
+      <Name>base</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\public.sdk\samples\vst-utilities\moduleinfotool\moduleinfotool.vcxproj">
+      <Project>{9FC1D2C6-AC1F-32C4-9DF4-5692B5E4695D}</Project>
+      <Name>moduleinfotool</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\pluginterfaces.vcxproj">
+      <Project>{A2ED57B8-D829-3CBB-AA3B-DA90DE060CE6}</Project>
+      <Name>pluginterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk.vcxproj">
+      <Project>{8AA7E03B-BEC3-3CAC-A5CD-382986FB65C8}</Project>
+      <Name>sdk</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.vcxproj">
+      <Project>{3E63D0B9-4919-38E1-AE82-9D70A0BD54DF}</Project>
+      <Name>sdk_common</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_hosting.vcxproj">
+      <Project>{3E1513F1-4BD8-3E24-8531-FB284F8A5C09}</Project>
+      <Name>sdk_hosting</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\validator.vcxproj">
+      <Project>{8EBD6132-FDFD-3F55-9230-794190561E0A}</Project>
+      <Name>validator</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

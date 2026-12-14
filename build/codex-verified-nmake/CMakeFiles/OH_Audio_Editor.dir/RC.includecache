@@ -1,0 +1,16 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+C:/dev/codex/OH Audio Editor/src/app.rc
+resource.h
+C:/dev/codex/OH Audio Editor/src/resource.h
+windows.h
+-
+
+C:/dev/codex/OH Audio Editor/src/resource.h
+

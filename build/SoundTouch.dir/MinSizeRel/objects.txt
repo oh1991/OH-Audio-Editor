@@ -1,0 +1,14 @@
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/AAFilter.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/BPMDetect.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/cpu_detect_x86.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/FIFOSampleBuffer.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/FIRFilter.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/InterpolateCubic.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/InterpolateLinear.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/InterpolateShannon.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/mmx_optimized.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/PeakFinder.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/RateTransposer.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/SoundTouch.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/sse_optimized.obj
+E:/dev/codex/OH Audio Editor/build/SoundTouch.dir/MinSizeRel/TDStretch.obj

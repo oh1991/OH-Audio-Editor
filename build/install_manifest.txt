@@ -1,0 +1,4 @@
+E:/dev/codex/OH Audio Editor/dist\OH Audio Editor/./OH Audio Editor.exe
+E:/dev/codex/OH Audio Editor/dist\OH Audio Editor/./OH Plugin Worker.exe
+E:/dev/codex/OH Audio Editor/dist\OH Audio Editor/./SoundTouch.dll
+E:/dev/codex/OH Audio Editor/dist\OH Audio Editor/./ohaudioeditor.ico

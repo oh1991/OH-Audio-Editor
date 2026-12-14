@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Solution>
+	<Configurations>
+		<BuildType Name="Debug"/>
+		<BuildType Name="Release"/>
+		<Platform Name="x64"/>
+	</Configurations>
+	<Folder Name="/Hosting-Examples/">
+		<Project Path="public.sdk/samples/vst-hosting/validator/validator.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8ebd6132-fdfd-3f55-9230-794190561e0a">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+			<BuildDependency Project="sdk_common.vcxproj"/>
+			<BuildDependency Project="sdk_hosting.vcxproj"/>
+		</Project>
+	</Folder>
+	<Folder Name="/Libraries/">
+		<Project Path="base.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="825e0b06-22fa-34b9-8e0d-4e27a9663e11">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		</Project>
+		<Project Path="cmake_VST_modules.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="7162bc1d-c1f6-3277-93a3-99d64e0a4f89">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+		</Project>
+		<Project Path="cmake_modules.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2dd5a3a5-1034-346b-b33e-b7d0c5cf75ff">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+		</Project>
+		<Project Path="pluginterfaces.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="a2ed57b8-d829-3cbb-aa3b-da90de060ce6">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+		</Project>
+		<Project Path="sdk.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="8aa7e03b-bec3-3cac-a5cd-382986fb65c8">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+			<BuildDependency Project="sdk_common.vcxproj"/>
+		</Project>
+		<Project Path="sdk_common.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3e63d0b9-4919-38e1-ae82-9d70a0bd54df">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+		</Project>
+		<Project Path="sdk_hosting.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="3e1513f1-4bd8-3e24-8531-fb284f8a5c09">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+			<BuildDependency Project="sdk_common.vcxproj"/>
+		</Project>
+	</Folder>
+	<Folder Name="/Predefined/">
+		<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="d8c0c2d7-eea8-335d-9a03-0d71831b2551" DefaultStartup="true">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="public.sdk/samples/vst-utilities/moduleinfotool/moduleinfotool.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+			<BuildDependency Project="sdk.vcxproj"/>
+			<BuildDependency Project="sdk_common.vcxproj"/>
+			<BuildDependency Project="sdk_hosting.vcxproj"/>
+			<BuildDependency Project="public.sdk/samples/vst-hosting/validator/validator.vcxproj"/>
+		</Project>
+		<Project Path="INSTALL.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="bab32ab2-4ee9-3c0b-9de4-c85485a66c8e">
+			<BuildDependency Project="ALL_BUILD.vcxproj"/>
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+		</Project>
+		<Project Path="RUN_TESTS.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="816853e1-d941-3574-b193-fa24b45277c1">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<Build Solution="Debug|*" Project="false"/>
+			<Build Solution="Release|*" Project="false"/>
+		</Project>
+		<Project Path="../../ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="2e90a425-2ec9-30c0-8a4a-585573f2555c"/>
+	</Folder>
+	<Folder Name="/Utilities/">
+		<Project Path="public.sdk/samples/vst-utilities/moduleinfotool/moduleinfotool.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="9fc1d2c6-ac1f-32c4-9df4-5692b5e4695d">
+			<BuildDependency Project="../../ZERO_CHECK.vcxproj"/>
+			<BuildDependency Project="base.vcxproj"/>
+			<BuildDependency Project="pluginterfaces.vcxproj"/>
+			<BuildDependency Project="sdk_common.vcxproj"/>
+			<BuildDependency Project="sdk_hosting.vcxproj"/>
+		</Project>
+	</Folder>
+</Solution>

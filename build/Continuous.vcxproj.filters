@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\dev\codex\OH Audio Editor\build\CMakeFiles\bf61f104a5400110f83dd9c7e1bb6f3d\Continuous.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="E:\dev\codex\OH Audio Editor\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="E:\dev\codex\OH Audio Editor\build\CMakeFiles\Continuous" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FF406055-E2B7-36EE-9F32-85C97B05311B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

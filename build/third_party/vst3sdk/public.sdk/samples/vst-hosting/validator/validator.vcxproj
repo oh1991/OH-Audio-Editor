@@ -1,0 +1,358 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8EBD6132-FDFD-3F55-9230-794190561E0A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>validator</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dev\codex\OH Audio Editor\build\bin\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">validator.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">validator</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dev\codex\OH Audio Editor\build\bin\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">validator.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">validator</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <DisableSpecificWarnings>6031;6308;6330;6385;6386;28125;28251</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;SMTG_RENAME_ASSERT=1;DEVELOPMENT=1;_UNICODE;_CRT_SECURE_NO_WARNINGS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;SMTG_RENAME_ASSERT=1;DEVELOPMENT=1;_UNICODE;_CRT_SECURE_NO_WARNINGS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+..\..\..\..\..\..\bin\Debug\validator.exe -selftest
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>..\..\..\..\..\..\lib\Debug\sdk_hosting.lib;..\..\..\..\..\..\lib\Debug\sdk_common.lib;..\..\..\..\..\..\lib\Debug\base.lib;..\..\..\..\..\..\lib\Debug\pluginterfaces.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/dev/codex/OH Audio Editor/build/lib/Debug/validator.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/dev/codex/OH Audio Editor/build/bin/Debug/validator.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /Zc:__cplusplus</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <DisableSpecificWarnings>6031;6308;6330;6385;6386;28125;28251</DisableSpecificWarnings>
+      <ExceptionHandling>Async</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <StringPooling>true</StringPooling>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SMTG_RENAME_ASSERT=1;RELEASE=1;_UNICODE;_CRT_SECURE_NO_WARNINGS;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;SMTG_RENAME_ASSERT=1;RELEASE=1;_UNICODE;_CRT_SECURE_NO_WARNINGS;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\dev\codex\OH Audio Editor\third_party\vst3sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+..\..\..\..\..\..\bin\Release\validator.exe -selftest
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>..\..\..\..\..\..\lib\Release\sdk_hosting.lib;..\..\..\..\..\..\lib\Release\sdk_common.lib;..\..\..\..\..\..\lib\Release\base.lib;..\..\..\..\..\..\lib\Release\pluginterfaces.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>E:/dev/codex/OH Audio Editor/build/lib/Release/validator.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>E:/dev/codex/OH Audio Editor/build/bin/Release/validator.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SE:/dev/codex/OH Audio Editor" "-BE:/dev/codex/OH Audio Editor/build" --check-stamp-file "E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/dev/codex/OH Audio Editor/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" "-SE:/dev/codex/OH Audio Editor" "-BE:/dev/codex/OH Audio Editor/build" --check-stamp-file "E:/dev/codex/OH Audio Editor/build/third_party/vst3sdk/public.sdk/samples/vst-hosting/validator/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\memorystream.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\main\moduleinit.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\main\moduleinit.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\moduleinfo\moduleinfoparser.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\moduleinfo\moduleinfoparser.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\connectionproxytest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\eventlisttest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\hostclassestest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\miditovsttest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\parameterchangestest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\pluginterfacesupporttest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\test\processdatatest.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\plugprovider.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\plugprovider.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\busactivation.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\busactivation.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\busconsistency.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\busconsistency.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\businvalidindex.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\businvalidindex.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\checkaudiobusarrangement.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\checkaudiobusarrangement.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\scanbusses.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\scanbusses.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\sidechainarrangement.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\bus\sidechainarrangement.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\editorclasses.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\editorclasses.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\midilearn.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\midilearn.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\midimapping.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\midimapping.h" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\plugcompat.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\plugcompat.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\scanparameters.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\scanparameters.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\suspendresume.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\suspendresume.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\terminit.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\general\terminit.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\noteexpression\keyswitch.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\noteexpression\keyswitch.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\noteexpression\noteexpression.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\noteexpression\noteexpression.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\automation.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\automation.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\process.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\process.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processcontextrequirements.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processcontextrequirements.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processformat.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processformat.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processinputoverwriting.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processinputoverwriting.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processtail.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processtail.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processthreaded.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\processthreaded.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\silenceflags.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\silenceflags.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\silenceprocessing.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\silenceprocessing.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\speakerarrangement.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\speakerarrangement.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\variableblocksize.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\processing\variableblocksize.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\bypasspersistence.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\bypasspersistence.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\invalidstatetransition.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\invalidstatetransition.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\repeatidenticalstatetransition.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\repeatidenticalstatetransition.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\validstatetransition.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\state\validstatetransition.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\testbase.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\testbase.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\checkunitstructure.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\checkunitstructure.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\scanprograms.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\scanprograms.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\scanunits.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\unit\scanunits.h" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\vststructsizecheck.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\vsttestsuite.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\testsuite\vsttestsuite.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\utility\testing.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\utility\testing.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\source\main.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\source\usediids.cpp" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\source\validator.cpp" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\source\validator.h" />
+    <ClInclude Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\samples\vst-hosting\validator\source\testsuite.h" />
+    <ClCompile Include="E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\hosting\module_win32.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\ZERO_CHECK.vcxproj">
+      <Project>{2E90A425-2EC9-30C0-8A4A-585573F2555C}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\base.vcxproj">
+      <Project>{825E0B06-22FA-34B9-8E0D-4E27A9663E11}</Project>
+      <Name>base</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\pluginterfaces.vcxproj">
+      <Project>{A2ED57B8-D829-3CBB-AA3B-DA90DE060CE6}</Project>
+      <Name>pluginterfaces</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.vcxproj">
+      <Project>{3E63D0B9-4919-38E1-AE82-9D70A0BD54DF}</Project>
+      <Name>sdk_common</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_hosting.vcxproj">
+      <Project>{3E1513F1-4BD8-3E24-8531-FB284F8A5C09}</Project>
+      <Name>sdk_hosting</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

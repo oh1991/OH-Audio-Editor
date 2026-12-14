@@ -1,0 +1,9 @@
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\commoniids.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\commoniids.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\commonstringconvert.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\commonstringconvert.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\openurl.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\openurl.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\systemclipboard_linux.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\systemclipboard_linux.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\systemclipboard_win32.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\systemclipboard_win32.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\threadchecker_linux.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\threadchecker_linux.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\threadchecker_win32.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\threadchecker_win32.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\common\readfile.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\readfile.obj
+E:\dev\codex\OH Audio Editor\third_party\vst3sdk\public.sdk\source\vst\vstpresetfile.cpp;E:\dev\codex\OH Audio Editor\build\third_party\vst3sdk\sdk_common.dir\Release\vstpresetfile.obj

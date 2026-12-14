@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\dev\codex\OH Audio Editor\build\CMakeFiles\dddaef90e19e570fd3079bc6e8c23bce\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{FF406055-E2B7-36EE-9F32-85C97B05311B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

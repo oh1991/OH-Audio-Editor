@@ -1,0 +1,47 @@
+# CMake generation dependency list for this directory.
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeParseArguments.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakePrintHelpers.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CheckLanguage.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CheckSourceCompiles.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Compiler/MSVC.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/FindPackageMessage.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CheckSourceCompiles.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Linker/MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Linker/MSVC.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Linker/Windows-MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Linker/Windows-MSVC.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC-C.cmake
+C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake
+E:/dev/codex/OH Audio Editor/build/CMakeFiles/4.3.1-msvc1/CMakeCCompiler.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/CMakeLists.txt
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_AAXSupport.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_AddCommonOptions.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_AddSMTGLibrary.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_AddVST3Library.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_AddVST3Options.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_Bundle.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_CodeSign.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_ConfigureCmakeGenerator.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_CoreAudioSupport.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_CustomModuleTarget.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_DetectPlatform.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_ExportedSymbols.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_FindJack.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_Global.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_PlatformIOS.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_PlatformToolset.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_Platform_Windows.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_PrefixHeader.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_SetDebugExecutable.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_SetupVST3LibraryDefaultPath.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_UniversalBinary.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_VST3_SDK.cmake
+E:/dev/codex/OH Audio Editor/third_party/vst3sdk/cmake/modules/SMTG_VstGuiSupport.cmake
