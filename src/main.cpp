@@ -34,7 +34,8 @@ constexpr UINT C_RECENT_BASE=2000;
 constexpr UINT C_EQ_PRESET_BASE=3000;
 constexpr int PANEL_REORDER=100;
 constexpr int PANEL_AUDIO_EFFECTS=101;
-constexpr int PANEL_COUNT=4;
+constexpr int PANEL_COUNT=Studio::isolatePanel;
+constexpr int STUDIO_SLIDER=25;
 
 constexpr UINT WM_AUDIO_FINISHED = WM_APP + 2;
 constexpr UINT WM_HIDE_TEMP_MENU = WM_APP + 3;
@@ -86,11 +87,14 @@ struct AppState {
     HFONT font{}, fontBold{}, fontSmall{};
     std::vector<std::wstring> recentFiles;
     std::vector<int> recentPanels{2,3,1};
-    std::vector<int> panelOrder{1,2,3,4};
+    std::vector<int> panelOrder{1,2,3,4,5,6,7};
+    Studio::Params studio=Studio::defaults();
+    int cleanTool=0;
+    int boostScroll=0;
     std::vector<EqPreset> eqPresets;
     int selectedEqPreset=-1;
-    std::array<std::vector<PanelPreset>,5> panelPresets;
-    std::array<int,5> selectedPanelPreset{-1,-1,-1,-1,-1};
+    std::array<std::vector<PanelPreset>,PANEL_COUNT+1> panelPresets;
+    std::array<int,PANEL_COUNT+1> selectedPanelPreset=[](){std::array<int,PANEL_COUNT+1> a{};a.fill(-1);return a;}();
 } g;
 
 int ShowAlert(const wchar_t* title,const wchar_t* message,bool yesNo);
@@ -136,12 +140,12 @@ bool ToolbarMenuAvailable(ToolbarMenu menu){
     }
 }
 
-const wchar_t* PanelName(int panel){static const wchar_t* names[]={L"",L"Ajuste general",L"Ecualizador",L"Echo",L"Reverb"};if(EffectPanel(panel))return names[panel];if(panel==PANEL_AUDIO_EFFECTS)return L"Un toque";if(panel==PANEL_REORDER)return L"Reordenar";return L"";}
-UINT PanelCommand(int panel){switch(panel){case 1:return C_PANEL_GENERAL;case 2:return C_PANEL_EQ;case 3:return C_PANEL_ECHO;case 4:return C_PANEL_REVERB;case PANEL_AUDIO_EFFECTS:return C_PANEL_AUDIO_EFFECTS;default:return C_PANEL_REORDER;}}
+const wchar_t* PanelName(int panel){static const wchar_t* names[]={L"",L"Ajuste general",L"Ecualizador",L"Echo",L"Reverb",L"Potenciador",L"Limpiar",L"Aislamiento"};if(EffectPanel(panel))return names[panel];if(panel==PANEL_AUDIO_EFFECTS)return L"Un toque";if(panel==PANEL_REORDER)return L"Reordenar";return L"";}
+UINT PanelCommand(int panel){switch(panel){case 1:return C_PANEL_GENERAL;case 2:return C_PANEL_EQ;case 3:return C_PANEL_ECHO;case 4:return C_PANEL_REVERB;case 5:return C_PANEL_BOOST;case 6:return C_PANEL_CLEAN;case 7:return C_PANEL_ISOLATE;case PANEL_AUDIO_EFFECTS:return C_PANEL_AUDIO_EFFECTS;default:return C_PANEL_REORDER;}}
 wchar_t PanelShortcut(int panel){auto it=std::find(g.panelOrder.begin(),g.panelOrder.end(),panel);if(it==g.panelOrder.end())return 0;const size_t position=static_cast<size_t>(it-g.panelOrder.begin());if(position<9)return static_cast<wchar_t>(L'1'+position);if(position==9)return L'0';return 0;}
 std::wstring PanelButtonLabel(int panel){if(panel==PANEL_REORDER)return L"R";if(panel==PANEL_AUDIO_EFFECTS)return L"U";wchar_t shortcut=PanelShortcut(panel);return shortcut?std::wstring(1,shortcut):L"–";}
 int PanelFromShortcut(WPARAM key){size_t position=static_cast<size_t>(-1);if(key>=L'1'&&key<=L'9')position=static_cast<size_t>(key-L'1');else if(key==L'0')position=9;else if(key>=VK_NUMPAD1&&key<=VK_NUMPAD9)position=static_cast<size_t>(key-VK_NUMPAD1);else if(key==VK_NUMPAD0)position=9;return position<g.panelOrder.size()?g.panelOrder[position]:0;}
-std::atomic<bool>* PanelBypass(int panel){switch(panel){case 1:return &g.engine.fx.generalBypass;case 2:return &g.engine.fx.eqBypass;case 3:return &g.engine.fx.echoBypass;case 4:return &g.engine.fx.reverbBypass;default:return nullptr;}}
+std::atomic<bool>* PanelBypass(int panel){if(Studio::panel(panel))return &g.engine.fx.studio.bypass[panel-Studio::boostPanel];switch(panel){case 1:return &g.engine.fx.generalBypass;case 2:return &g.engine.fx.eqBypass;case 3:return &g.engine.fx.echoBypass;case 4:return &g.engine.fx.reverbBypass;default:return nullptr;}}
 bool PanelBypassed(int panel){auto* bypass=PanelBypass(panel);return bypass&&bypass->load(std::memory_order_relaxed);}
 void TogglePanelBypass(int panel){if(auto* bypass=PanelBypass(panel)){const bool value=!bypass->load(std::memory_order_relaxed);bypass->store(value,std::memory_order_relaxed);std::wstring key=L"Bypass"+std::to_wstring(panel);WritePrivateProfileStringW(L"Effects",key.c_str(),value?L"1":L"0",g.ini.c_str());InvalidateAll();}}
 
@@ -191,6 +195,11 @@ void SaveSettings() {
     swprintf_s(b,L"%.3f",g.engine.fx.reverbRoom.load());WritePrivateProfileStringW(L"Effects",L"ReverbRoom",b,g.ini.c_str());
     swprintf_s(b,L"%.3f",g.engine.fx.reverbDamping.load());WritePrivateProfileStringW(L"Effects",L"ReverbDamping",b,g.ini.c_str());
     swprintf_s(b,L"%.3f",g.engine.fx.reverbMix.load());WritePrivateProfileStringW(L"Effects",L"ReverbMix",b,g.ini.c_str());
+    for(int i=0;i<Studio::OH_COUNT;++i){
+        swprintf_s(b,L"%.3f",g.studio[i]);
+        WritePrivateProfileStringW(L"Effects",(L"Studio"+std::to_wstring(i)).c_str(),b,g.ini.c_str());
+    }
+    WritePrivateProfileStringW(L"Panels",L"CleanTool",std::to_wstring(g.cleanTool).c_str(),g.ini.c_str());
     for(int panel=1;panel<=PANEL_COUNT;++panel){std::wstring key=L"Bypass"+std::to_wstring(panel);WritePrivateProfileStringW(L"Effects",key.c_str(),PanelBypassed(panel)?L"1":L"0",g.ini.c_str());}
 }
 
@@ -549,15 +558,31 @@ void ImportEqPreset(){std::wstring source=PickEqPresetImportFile(L"Importar pres
 void ExportEqPreset(){if(g.selectedEqPreset<0||g.selectedEqPreset>=static_cast<int>(g.eqPresets.size()))return;const EqPreset& preset=g.eqPresets[g.selectedEqPreset];std::wstring initial=(std::filesystem::path(g.exeDir)/(SafePresetFilename(preset.name)+L".oheq")).wstring();std::wstring output=PickEqPresetFile(true,L"Exportar preset",L"ExportEqPreset",initial.c_str());if(output.empty())return;std::wstring error;if(!WriteEqPresetFile(output,preset,error))ShowAlert(L"Exportar preset",error.c_str(),false);}
 void ExportAllEqPresets(){if(g.eqPresets.empty())return;std::wstring initial=(std::filesystem::path(g.exeDir)/L"Presets de ecualizador.oheqpack").wstring();std::wstring output=PickEqPresetCollectionFile(true,L"Exportar todos",L"ExportAllEqPresets",initial.c_str());if(output.empty())return;std::wstring error;if(!WriteEqPresetCollectionFile(output,g.eqPresets,error)){ShowAlert(L"Exportar todos",error.c_str(),false);return;}std::wstring message=std::to_wstring(g.eqPresets.size())+L" presets exportados en un único archivo.";ShowAlert(L"Exportar todos",message.c_str(),false);}
 
-bool StandardPresetPanel(int panel){return panel==1||panel==3||panel==4;}
-const wchar_t* PanelPresetExtension(int panel){switch(panel){case 1:return L"ohgeneral";case 3:return L"ohecho";default:return L"ohreverb";}}
-const wchar_t* PanelPresetPackExtension(int panel){switch(panel){case 1:return L"ohgeneralpack";case 3:return L"oechopack";default:return L"ohreverbpack";}}
-const char* PanelPresetSignature(int panel,bool collection){if(panel==1)return collection?"OH_AUDIO_GENERAL_PRESET_COLLECTION_V1":"OH_AUDIO_GENERAL_PRESET_V1";if(panel==3)return collection?"OH_AUDIO_ECHO_PRESET_COLLECTION_V1":"OH_AUDIO_ECHO_PRESET_V1";return collection?"OH_AUDIO_REVERB_PRESET_COLLECTION_V1":"OH_AUDIO_REVERB_PRESET_V1";}
-size_t PanelPresetValueCount(int panel){return panel==1?5:3;}
-float ClampPanelPresetValue(int panel,size_t index,float value){if(panel==1){switch(index){case 0:return std::clamp(value,0.0f,2.0f);case 1:return std::clamp(value,.5f,2.0f);case 2:return std::clamp(value,-12.0f,12.0f);default:return std::clamp(value,8000.0f,96000.0f);}}if(panel==3&&index==0)return std::clamp(value,10.0f,1000.0f);return std::clamp(value,0.0f,1.0f);}
-std::filesystem::path PanelPresetDirectory(int panel){const wchar_t* folder=panel==1?L"general":panel==3?L"echo":L"reverb";return std::filesystem::path(g.exeDir)/L"presets"/folder;}
-std::vector<float> CapturePanelPresetValues(int panel){if(panel==1)return {g.engine.fx.gain.load(),g.engine.fx.speed.load(),g.engine.fx.pitch.load(),g.engine.fx.resampleRateHz.load(),g.engine.fx.playbackRateHz.load()};if(panel==3)return {g.engine.fx.echoDelayMs.load(),g.engine.fx.echoFeedback.load(),g.engine.fx.echoMix.load()};return {g.engine.fx.reverbRoom.load(),g.engine.fx.reverbDamping.load(),g.engine.fx.reverbMix.load()};}
-void ApplyStandardPanelPreset(int panel,size_t index){if(!StandardPresetPanel(panel)||index>=g.panelPresets[panel].size())return;const auto& values=g.panelPresets[panel][index].values;if(panel==1&&values.size()==5){g.engine.fx.gain=values[0];g.engine.fx.speed=values[1];g.engine.fx.pitch=values[2];g.engine.fx.resampleRateHz=values[3];g.engine.fx.playbackRateHz=values[4];}else if(panel==3&&values.size()==3){g.engine.fx.echoDelayMs=values[0];g.engine.fx.echoFeedback=values[1];g.engine.fx.echoMix=values[2];}else if(panel==4&&values.size()==3){g.engine.fx.reverbRoom=values[0];g.engine.fx.reverbDamping=values[1];g.engine.fx.reverbMix=values[2];}else return;g.selectedPanelPreset[panel]=static_cast<int>(index);InvalidateAll();}
+bool StandardPresetPanel(int panel){return EffectPanel(panel)&&panel!=2;}
+const wchar_t* PanelPresetExtension(int panel){switch(panel){case 1:return L"ohgeneral";case 3:return L"ohecho";case 5:return L"ohboost";case 6:return L"ohclean";case 7:return L"ohisolate";default:return L"ohreverb";}}
+const wchar_t* PanelPresetPackExtension(int panel){switch(panel){case 1:return L"ohgeneralpack";case 3:return L"oechopack";case 5:return L"ohboostpack";case 6:return L"ohcleanpack";case 7:return L"ohisolatepack";default:return L"ohreverbpack";}}
+const char* PanelPresetSignature(int panel,bool collection){
+    if(panel==5)return collection?"OH_AUDIO_BOOST_PRESET_COLLECTION_V1":"OH_AUDIO_BOOST_PRESET_V1";
+    if(panel==6)return collection?"OH_AUDIO_CLEAN_PRESET_COLLECTION_V1":"OH_AUDIO_CLEAN_PRESET_V1";
+    if(panel==7)return collection?"OH_AUDIO_ISOLATE_PRESET_COLLECTION_V1":"OH_AUDIO_ISOLATE_PRESET_V1";
+    if(panel==1)return collection?"OH_AUDIO_GENERAL_PRESET_COLLECTION_V1":"OH_AUDIO_GENERAL_PRESET_V1";if(panel==3)return collection?"OH_AUDIO_ECHO_PRESET_COLLECTION_V1":"OH_AUDIO_ECHO_PRESET_V1";return collection?"OH_AUDIO_REVERB_PRESET_COLLECTION_V1":"OH_AUDIO_REVERB_PRESET_V1";}
+size_t PanelPresetValueCount(int panel){return Studio::panel(panel)?Studio::count(panel):panel==1?5:3;}
+float ClampPanelPresetValue(int panel,size_t index,float value){
+    if(Studio::panel(panel))return static_cast<float>(Studio::controls[Studio::beginIndex(panel)+index].clamp(value));
+    if(panel==1){switch(index){case 0:return std::clamp(value,0.0f,2.0f);case 1:return std::clamp(value,.5f,2.0f);case 2:return std::clamp(value,-12.0f,12.0f);default:return std::clamp(value,8000.0f,96000.0f);}}if(panel==3&&index==0)return std::clamp(value,10.0f,1000.0f);return std::clamp(value,0.0f,1.0f);}
+std::filesystem::path PanelPresetDirectory(int panel){const wchar_t* folder=panel==5?L"boost":panel==6?L"clean":panel==7?L"isolate":panel==1?L"general":panel==3?L"echo":L"reverb";return std::filesystem::path(g.exeDir)/L"presets"/folder;}
+std::vector<float> CapturePanelPresetValues(int panel){
+    if(Studio::panel(panel))return std::vector<float>(g.studio.begin()+Studio::beginIndex(panel),g.studio.begin()+Studio::beginIndex(panel+1));
+    if(panel==1)return {g.engine.fx.gain.load(),g.engine.fx.speed.load(),g.engine.fx.pitch.load(),g.engine.fx.resampleRateHz.load(),g.engine.fx.playbackRateHz.load()};if(panel==3)return {g.engine.fx.echoDelayMs.load(),g.engine.fx.echoFeedback.load(),g.engine.fx.echoMix.load()};return {g.engine.fx.reverbRoom.load(),g.engine.fx.reverbDamping.load(),g.engine.fx.reverbMix.load()};}
+void ApplyStandardPanelPreset(int panel,size_t index){if(!StandardPresetPanel(panel)||index>=g.panelPresets[panel].size())return;const auto& values=g.panelPresets[panel][index].values;if(panel==1&&values.size()==5){g.engine.fx.gain=values[0];g.engine.fx.speed=values[1];g.engine.fx.pitch=values[2];g.engine.fx.resampleRateHz=values[3];g.engine.fx.playbackRateHz=values[4];}else if(panel==3&&values.size()==3){g.engine.fx.echoDelayMs=values[0];g.engine.fx.echoFeedback=values[1];g.engine.fx.echoMix=values[2];}else if(panel==4&&values.size()==3){g.engine.fx.reverbRoom=values[0];g.engine.fx.reverbDamping=values[1];g.engine.fx.reverbMix=values[2];}
+    else if(Studio::panel(panel)&&values.size()==PanelPresetValueCount(panel)){
+        for(int i=0;i<Studio::count(panel);++i){
+            const int param=Studio::beginIndex(panel)+i;
+            g.studio[param]=Studio::controls[param].clamp(values[i]);
+        }
+        g.engine.fx.studio.publish(g.studio);
+    }else return;
+    g.selectedPanelPreset[panel]=static_cast<int>(index);InvalidateAll();}
 
 bool WritePanelPresetFile(const std::filesystem::path& path,int panel,const PanelPreset& preset,std::wstring& error){try{std::filesystem::create_directories(path.parent_path());std::ofstream out(path,std::ios::binary|std::ios::trunc);if(!out){error=L"No se pudo escribir el preset.";return false;}out<<PanelPresetSignature(panel,false)<<"\n"<<"Name="<<WideToUtf8(preset.name)<<"\n";for(size_t i=0;i<preset.values.size();++i)out<<"Value"<<i<<"="<<preset.values[i]<<"\n";if(!out){error=L"No se pudo completar el archivo de preset.";return false;}return true;}catch(...){error=L"No se pudo escribir el preset.";return false;}}
 bool ReadPanelPresetFile(const std::filesystem::path& path,int panel,PanelPreset& preset,std::wstring& error){try{std::ifstream in(path,std::ios::binary);if(!in){error=L"No se pudo abrir el preset.";return false;}std::string line;if(!std::getline(in,line)||line!=PanelPresetSignature(panel,false)){error=L"El archivo no es un preset válido para este panel.";return false;}const size_t count=PanelPresetValueCount(panel);preset.values.assign(count,0.0f);std::vector<bool> have(count);bool haveName=false;while(std::getline(in,line)){if(!line.empty()&&line.back()=='\r')line.pop_back();size_t split=line.find('=');if(split==std::string::npos)continue;std::string key=line.substr(0,split),value=line.substr(split+1);if(key=="Name"){preset.name=Utf8ToWide(value);haveName=!preset.name.empty();}else if(key.rfind("Value",0)==0){size_t index=static_cast<size_t>(std::stoul(key.substr(5)));if(index<count){preset.values[index]=ClampPanelPresetValue(panel,index,std::stof(value));have[index]=true;}}}if(!haveName||!std::all_of(have.begin(),have.end(),[](bool value){return value;})){error=L"El preset está incompleto o dañado.";return false;}preset.path=path;return true;}catch(...){error=L"El preset está incompleto o dañado.";return false;}}
@@ -693,10 +718,10 @@ void RunLegacyVstUnused() {
 ToolDialogsContext MakeToolDialogsContext(){ToolDialogsContext context{};context.owner=g.hwnd;context.instance=g.instance;context.font=g.font;context.ffmpeg=g.ffmpeg;context.pluginWorker=g.exeDir+L"\\OH Plugin Worker.exe";context.ini=g.ini;context.document=&g.doc;context.stopPlayback=[](){StopPlaybackPreservingCursor();};context.documentChanged=[](){g.doc.invalidateWaveform();InvalidateAll();};context.attachPluginPreview=[](const std::wstring& session){return g.engine.attachPluginPreview(session);};context.detachPluginPreview=[](const std::wstring& session){g.engine.detachPluginPreview(session);};context.translateAccelerator=[](MSG& message){return g.accelerators&&(message.hwnd==g.hwnd||IsChild(g.hwnd,message.hwnd))&&TranslateAcceleratorW(g.hwnd,g.accelerators,&message)!=0;};context.alert=[](const wchar_t* title,const wchar_t* message,bool yesNo){return ShowAlert(title,message,yesNo);};context.loadGeometry=[](const wchar_t* key,RECT& rect,int minWidth,int minHeight){return LoadGeometry(key,rect,minWidth,minHeight);};context.saveGeometry=[](const wchar_t* key,HWND window){SaveGeometry(key,window);};context.geometryMaximized=[](const wchar_t* key){return GeometryMaximized(key);};return context;}
 void RunVst(){const auto context=MakeToolDialogsContext();ShowPluginManagerDialog(context);}
 
-struct PanelEffectSettings {float gain,speed,pitch,resampleRate,playbackRate,eqMaster;std::array<float,EQ_BAND_COUNT> eqBands{};float echoDelay,echoFeedback,echoMix,reverbRoom,reverbDamping,reverbMix;};
-PanelEffectSettings CurrentPanelEffects(){PanelEffectSettings v{};v.gain=g.engine.fx.gain.load();v.speed=g.engine.fx.speed.load();v.pitch=g.engine.fx.pitch.load();v.resampleRate=g.engine.fx.resampleRateHz.load();v.playbackRate=g.engine.fx.playbackRateHz.load();v.eqMaster=g.engine.fx.eqMaster.load();for(int band=0;band<EQ_BAND_COUNT;++band)v.eqBands[band]=g.engine.fx.eqBandDb[band].load();v.echoDelay=g.engine.fx.echoDelayMs.load();v.echoFeedback=g.engine.fx.echoFeedback.load();v.echoMix=g.engine.fx.echoMix.load();v.reverbRoom=g.engine.fx.reverbRoom.load();v.reverbDamping=g.engine.fx.reverbDamping.load();v.reverbMix=g.engine.fx.reverbMix.load();return v;}
+struct PanelEffectSettings {Studio::Params studio;float gain,speed,pitch,resampleRate,playbackRate,eqMaster;std::array<float,EQ_BAND_COUNT> eqBands{};float echoDelay,echoFeedback,echoMix,reverbRoom,reverbDamping,reverbMix;};
+PanelEffectSettings CurrentPanelEffects(){PanelEffectSettings v{};v.studio=g.engine.fx.studio.effective(g.studio);v.gain=g.engine.fx.gain.load();v.speed=g.engine.fx.speed.load();v.pitch=g.engine.fx.pitch.load();v.resampleRate=g.engine.fx.resampleRateHz.load();v.playbackRate=g.engine.fx.playbackRateHz.load();v.eqMaster=g.engine.fx.eqMaster.load();for(int band=0;band<EQ_BAND_COUNT;++band)v.eqBands[band]=g.engine.fx.eqBandDb[band].load();v.echoDelay=g.engine.fx.echoDelayMs.load();v.echoFeedback=g.engine.fx.echoFeedback.load();v.echoMix=g.engine.fx.echoMix.load();v.reverbRoom=g.engine.fx.reverbRoom.load();v.reverbDamping=g.engine.fx.reverbDamping.load();v.reverbMix=g.engine.fx.reverbMix.load();return v;}
 bool EqBandsChanged(const PanelEffectSettings& v){return std::any_of(v.eqBands.begin(),v.eqBands.end(),[](float gain){return std::abs(gain)>0.000001f;});}
-bool PanelEffectsChanged(){auto v=CurrentPanelEffects();constexpr float e=0.000001f;const bool general=!PanelBypassed(1)&&(std::abs(v.gain-1.0f)>e||std::abs(v.speed-1.0f)>e||std::abs(v.pitch)>e||std::abs(v.resampleRate-48000.0f)>.5f||std::abs(v.playbackRate-48000.0f)>.5f);const bool eq=!PanelBypassed(2)&&v.eqMaster>e&&EqBandsChanged(v);const bool echo=!PanelBypassed(3)&&std::abs(v.echoMix)>e;const bool reverb=!PanelBypassed(4)&&std::abs(v.reverbMix)>e;return general||eq||echo||reverb;}
+bool PanelEffectsChanged(){auto v=CurrentPanelEffects();constexpr float e=0.000001f;const bool general=!PanelBypassed(1)&&(std::abs(v.gain-1.0f)>e||std::abs(v.speed-1.0f)>e||std::abs(v.pitch)>e||std::abs(v.resampleRate-48000.0f)>.5f||std::abs(v.playbackRate-48000.0f)>.5f);const bool eq=!PanelBypassed(2)&&v.eqMaster>e&&EqBandsChanged(v);const bool echo=!PanelBypassed(3)&&std::abs(v.echoMix)>e;const bool reverb=!PanelBypassed(4)&&std::abs(v.reverbMix)>e;return general||eq||echo||reverb||Studio::enabled(v.studio);}
 bool CanApplyPanelEffects(){return !g.doc.samples.empty()&&PanelEffectsChanged();}
 
 void ApplyPanelEffects() {
@@ -706,7 +731,22 @@ void ApplyPanelEffects() {
     const bool timeChanged=generalChanged&&(std::abs(v.speed-1.0f)>epsilon||std::abs(v.pitch)>epsilon||std::abs(v.playbackRate-48000.0f)>.5f);StopPlaybackPreservingCursor();KillTimer(g.hwnd,1);ProgressDialogData progress{L"Preparando efectos…"};HWND dialog=BeginProgress(L"Aplicando efectos",progress);bool completed=false;
     try {
         const int channels=g.doc.channels;std::vector<float> echo(static_cast<size_t>(g.doc.sampleRate)*channels),reverbA(1493*channels),reverbB(2111*channels),reverbDamped(channels);size_t echoWrite=0,reverbWriteA=0,reverbWriteB=0;TenBandEqualizer equalizer;if(eqChanged)equalizer.reset(v.eqBands,v.eqMaster,g.doc.sampleRate);const float safeFeedback=std::min(v.echoFeedback,.98f),safeRoom=std::min(v.reverbRoom,.98f),safeDamping=std::min(v.reverbDamping,.98f);
-        auto sampleAt=[&](size_t frame,int channel){float x=SampleRateDsp::VirtualResample(g.doc.samples.data(),g.doc.frames(),channels,channel,static_cast<double>(frame),generalChanged?v.resampleRate:48000.0f);if(eqChanged)x=equalizer.process(x,channel,v.eqMaster);if(generalChanged)x*=v.gain;if(echoChanged){size_t delayFrames=std::clamp<size_t>(static_cast<size_t>(v.echoDelay*g.doc.sampleRate/1000.0f),1,g.doc.sampleRate-1),read=(echoWrite+g.doc.sampleRate-delayFrames)%g.doc.sampleRate;float delayed=echo[read*channels+channel];echo[echoWrite*channels+channel]=std::clamp(x+delayed*safeFeedback,-1.f,1.f);x=x*(1-v.echoMix)+delayed*v.echoMix;}if(reverbChanged){float ra=reverbA[reverbWriteA*channels+channel],rb=reverbB[reverbWriteB*channels+channel],wet=(ra+rb)*.5f;reverbDamped[channel]=wet*(1-safeDamping)+reverbDamped[channel]*safeDamping;reverbA[reverbWriteA*channels+channel]=std::clamp(x+reverbDamped[channel]*safeRoom,-1.f,1.f);reverbB[reverbWriteB*channels+channel]=std::clamp(x+ra*safeRoom*.83f,-1.f,1.f);x=x*(1-v.reverbMix)+wet*v.reverbMix;}if(channel==channels-1){if(echoChanged)echoWrite=(echoWrite+1)%g.doc.sampleRate;if(reverbChanged){reverbWriteA=(reverbWriteA+1)%1493;reverbWriteB=(reverbWriteB+1)%2111;}}return std::clamp(x,-1.f,1.f);};
+        // Match the preview source stage. Process only the selected range,
+        // including its final partial block, without an extra full-track copy.
+        const float sourceRate=generalChanged?v.resampleRate:48000.0f;
+        Studio::Stream studio;
+        constexpr size_t cacheFrames=4096;
+        std::array<float,2*cacheFrames> cache;
+        size_t cacheStart=a, cacheEnd=a;
+        auto sampleAt=[&](size_t frame,int channel){
+            if(frame>=cacheEnd){
+                cacheStart=frame;
+                cacheEnd=frame+std::min(cacheFrames,b-frame);
+                studio.read(g.doc.samples.data(),g.doc.frames(),channels,frame,b,
+                    static_cast<unsigned>(cacheEnd-frame),sourceRate,v.studio,cache.data());
+            }
+            float x=cache[2*(frame-cacheStart)+std::min(channel,1)];
+            if(eqChanged)x=equalizer.process(x,channel,v.eqMaster);if(generalChanged)x*=v.gain;if(echoChanged){size_t delayFrames=std::clamp<size_t>(static_cast<size_t>(v.echoDelay*g.doc.sampleRate/1000.0f),1,g.doc.sampleRate-1),read=(echoWrite+g.doc.sampleRate-delayFrames)%g.doc.sampleRate;float delayed=echo[read*channels+channel];echo[echoWrite*channels+channel]=std::clamp(x+delayed*safeFeedback,-1.f,1.f);x=x*(1-v.echoMix)+delayed*v.echoMix;}if(reverbChanged){float ra=reverbA[reverbWriteA*channels+channel],rb=reverbB[reverbWriteB*channels+channel],wet=(ra+rb)*.5f;reverbDamped[channel]=wet*(1-safeDamping)+reverbDamped[channel]*safeDamping;reverbA[reverbWriteA*channels+channel]=std::clamp(x+reverbDamped[channel]*safeRoom,-1.f,1.f);reverbB[reverbWriteB*channels+channel]=std::clamp(x+ra*safeRoom*.83f,-1.f,1.f);x=x*(1-v.reverbMix)+wet*v.reverbMix;}if(channel==channels-1){if(echoChanged)echoWrite=(echoWrite+1)%g.doc.sampleRate;if(reverbChanged){reverbWriteA=(reverbWriteA+1)%1493;reverbWriteB=(reverbWriteB+1)%2111;}}return std::clamp(x,-1.f,1.f);};
         const float effectiveSpeed=timeChanged?v.speed*(v.playbackRate/48000.0f):1.0f;std::vector<float> processed;processed.reserve(static_cast<size_t>((b-a)/std::max(.1f,effectiveSpeed)+4096)*channels);
         if(timeChanged){soundtouch::SoundTouch processor;processor.setSampleRate(g.doc.sampleRate);processor.setChannels(channels);processor.setTempo(v.speed);processor.setPitchSemiTones(v.pitch);processor.setRate(v.playbackRate/48000.0f);processor.setSetting(SETTING_USE_QUICKSEEK,1);processor.setSetting(SETTING_SEQUENCE_MS,24);processor.setSetting(SETTING_SEEKWINDOW_MS,10);processor.setSetting(SETTING_OVERLAP_MS,6);
             constexpr size_t blockFrames=4096;std::vector<float> input(blockFrames*channels),output(blockFrames*channels);
@@ -714,9 +754,18 @@ void ApplyPanelEffects() {
             for(size_t base=a;base<b;base+=blockFrames){if(!UpdateProgress(dialog,progress,5+static_cast<int>(90.0*(base-a)/std::max<size_t>(1,b-a)),L"Aplicando efectos…"))break;size_t count=std::min(blockFrames,b-base);for(size_t frame=0;frame<count;++frame)for(int channel=0;channel<channels;++channel)input[frame*channels+channel]=sampleAt(base+frame,channel);processor.putSamples(input.data(),static_cast<unsigned>(count));drain();}
             if(!progress.cancelled){processor.flush();drain();}
         }else{processed.resize((b-a)*channels);for(size_t frame=a;frame<b&&!progress.cancelled;++frame){if(((frame-a)&0xfff)==0)UpdateProgress(dialog,progress,5+static_cast<int>(90.0*(frame-a)/std::max<size_t>(1,b-a)),L"Aplicando efectos…");for(int channel=0;channel<channels;++channel)processed[(frame-a)*channels+channel]=sampleAt(frame,channel);}}
-        if(!progress.cancelled){UpdateProgress(dialog,progress,98,L"Actualizando documento…");g.doc.snapshot();g.doc.samples.erase(g.doc.samples.begin()+static_cast<ptrdiff_t>(a*channels),g.doc.samples.begin()+static_cast<ptrdiff_t>(b*channels));g.doc.samples.insert(g.doc.samples.begin()+static_cast<ptrdiff_t>(a*channels),processed.begin(),processed.end());g.doc.invalidateWaveform();if(hadSelection){g.doc.selStart=a;g.doc.selEnd=a+processed.size()/channels;}else g.doc.clearSelection();g.cursor=std::min(g.cursor,g.doc.frames());g.doc.modified=true;UpdateProgress(dialog,progress,100,L"Procesamiento aplicado.");completed=true;}
+        if(!progress.cancelled&&UpdateProgress(dialog,progress,98,L"Actualizando documento…")){
+            // Allocate before editing: a failed growth leaves the document intact.
+            g.doc.samples.reserve(g.doc.samples.size()-(b-a)*channels+processed.size());
+            g.doc.snapshot();g.doc.samples.erase(g.doc.samples.begin()+static_cast<ptrdiff_t>(a*channels),g.doc.samples.begin()+static_cast<ptrdiff_t>(b*channels));g.doc.samples.insert(g.doc.samples.begin()+static_cast<ptrdiff_t>(a*channels),processed.begin(),processed.end());g.doc.invalidateWaveform();if(hadSelection){g.doc.selStart=a;g.doc.selEnd=a+processed.size()/channels;}else g.doc.clearSelection();g.cursor=std::min(g.cursor,g.doc.frames());g.doc.modified=true;UpdateProgress(dialog,progress,100,L"Procesamiento aplicado.");completed=true;}
     }catch(...){EndProgress(dialog);ShowAlert(L"Aplicar efectos",L"No se pudieron aplicar los efectos al audio.",false);InvalidateAll();return;}
-    EndProgress(dialog);(void)completed;InvalidateAll();
+    EndProgress(dialog);
+    if(completed){
+        // Preserve all settings, but don't audition the just-baked processors twice.
+        for(int panel=Studio::boostPanel;panel<=PANEL_COUNT;++panel)
+            if(Studio::enabled(v.studio,panel)&&!PanelBypassed(panel)) TogglePanelBypass(panel);
+    }
+    InvalidateAll();
 }
 
 HMENU BuildMenu() {
@@ -748,14 +797,113 @@ int SelectionEdgeAt(int x,int y,const RECT& wave){
 }
 
 RECT WaveRect(HWND w){RECT c;GetClientRect(w,&c);return {0,ToolbarHeight(),c.right-(PanelVisible()?PANEL_W:0),c.bottom-StatusHeight()};}
-std::vector<int> VisibleSliders(){switch(g.activePanel){case 1:return {0,4,5,23,24};case 2:return {12};case 3:return {6,7,8};case 4:return {9,10,11};default:return {};}}
-RECT SliderRect(int row,const RECT& c){const bool compact=g.activePanel==2;int y=ToolbarHeight()+(compact?112:120)+row*(compact?44:61);return {c.right-PANEL_W+20,y,c.right-20,y+(compact?22:28)};}
-float SliderValue(int idx){switch(idx){case 0:return g.engine.fx.gain.load();case 4:return g.engine.fx.speed.load();case 5:return g.engine.fx.pitch.load();case 6:return g.engine.fx.echoDelayMs.load();case 7:return g.engine.fx.echoFeedback.load();case 8:return g.engine.fx.echoMix.load();case 9:return g.engine.fx.reverbRoom.load();case 10:return g.engine.fx.reverbDamping.load();case 11:return g.engine.fx.reverbMix.load();case 12:return g.engine.fx.eqMaster.load();case 23:return g.engine.fx.resampleRateHz.load();case 24:return g.engine.fx.playbackRateHz.load();default:return idx>=13&&idx<13+EQ_BAND_COUNT?g.engine.fx.eqBandDb[idx-13].load():0.0f;}}
+bool IsStudioSlider(int idx){return idx>=STUDIO_SLIDER&&idx<STUDIO_SLIDER+Studio::OH_COUNT;}
+void PublishStudio(int panel){
+    g.selectedPanelPreset[panel]=-1;
+    g.engine.fx.studio.publish(g.studio);
+    InvalidateAll();
+}
+void SetStudioValue(int param,double value){
+    const double next=Studio::controls[param].clamp(value);
+    if(g.studio[param]==next)return;
+    g.studio[param]=next;
+    PublishStudio(g.activePanel);
+}
+int StudioHeight(const RECT& c){return static_cast<int>(c.bottom)-StatusHeight()-ToolbarHeight();}
+int BoostPitch(const RECT& c){return std::clamp((StudioHeight(c)-98)/Studio::OH_BOOST_COUNT,27,47);}
+int BoostOverflow(const RECT& c){return std::max(0,98+BoostPitch(c)*Studio::OH_BOOST_COUNT-StudioHeight(c));}
+int CleanBase(){return Studio::OH_CLEAN_PARAM(g.cleanTool);}
+RECT ToolSelector(const RECT& c){
+    int y=ToolbarHeight()+98;
+    return {c.right-PANEL_W+14,y,c.right-14,y+29};
+}
+RECT IsolationOption(int mode,const RECT& c){
+    RECT r=ToolSelector(c);
+    OffsetRect(&r,0,(mode-1)*33);
+    return r;
+}
+void SelectCleanup(HWND w,const RECT& rect){
+    HMENU list=CreatePopupMenu();
+    if(!list)return;
+    for(int i=0;i<Studio::OH_CLEAN_COUNT;++i){
+        const int amount=static_cast<int>(g.studio[Studio::OH_CLEAN_PARAM(i)]);
+        std::wstring label=Studio::tools[i];
+        if(amount>0)label+=L"\t"+std::to_wstring(amount)+L"%";
+        AppendMenuW(list,MF_STRING|(i==g.cleanTool?MF_CHECKED:0),i+1,label.c_str());
+    }
+    POINT pt{rect.left,rect.bottom};ClientToScreen(w,&pt);
+    const UINT choice=TrackPopupMenu(list,TPM_RETURNCMD|TPM_LEFTALIGN|TPM_TOPALIGN,pt.x,pt.y,0,w,nullptr);
+    DestroyMenu(list);
+    if(choice>0&&choice<=Studio::OH_CLEAN_COUNT){
+        g.cleanTool=static_cast<int>(choice)-1;
+        InvalidateAll();
+    }
+}
+RECT StudioSliderRect(int row,const RECT& c){
+    if(g.activePanel==Studio::boostPanel){
+        const int pitch=BoostPitch(c);
+        const int y=ToolbarHeight()+96+pitch/2+row*pitch-std::min(g.boostScroll,BoostOverflow(c));
+        return {c.right-PANEL_W+139,y-10,c.right-56,y+10};
+    }
+    const bool clean=g.activePanel==Studio::cleanPanel;
+    const int step=std::clamp((StudioHeight(c)-(clean?135:168))/(clean?3:2),44,63);
+    const int y=ToolbarHeight()+(clean?154:187)+row*step;
+    return {c.right-PANEL_W+20,y,c.right-20,y+20};
+}
+RECT StudioLabelRect(int row,const RECT& c){
+    const RECT r=StudioSliderRect(row,c);
+    if(g.activePanel==Studio::boostPanel)return {c.right-PANEL_W+14,r.top-2,r.left-12,r.bottom+2};
+    return {r.left,r.top-21,r.right,r.top};
+}
+RECT StudioHitRect(int row,const RECT& c){
+    RECT hit=StudioSliderRect(row,c);
+    InflateRect(&hit,7,g.activePanel==Studio::boostPanel?3:1);
+    hit.top=std::max<LONG>(hit.top,ToolbarHeight()+94);
+    hit.bottom=std::min<LONG>(hit.bottom,c.bottom-StatusHeight());
+    return hit;
+}
+bool StudioClick(HWND w,const RECT& c,POINT pt){
+    if(pt.y<ToolbarHeight()+94||pt.y>=c.bottom-StatusHeight())return false;
+    if(g.activePanel==Studio::cleanPanel){
+        RECT selector=ToolSelector(c);
+        if(PtInRect(&selector,pt)){SelectCleanup(w,selector);return true;}
+    }
+    if(g.activePanel==Studio::isolatePanel){
+        for(int mode=1;mode<=2;++mode){
+            RECT rect=IsolationOption(mode,c);
+            if(PtInRect(&rect,pt)){
+                SetStudioValue(Studio::OH_ISOLATE,g.studio[Studio::OH_ISOLATE]==mode?0:mode);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+std::vector<int> VisibleSliders(){
+    if(g.activePanel==Studio::boostPanel){
+        std::vector<int> result;
+        for(int i=0;i<Studio::OH_BOOST_COUNT;++i)result.push_back(STUDIO_SLIDER+i);
+        return result;
+    }
+    if(g.activePanel==Studio::cleanPanel){
+        const int i=STUDIO_SLIDER+CleanBase();
+        return {i,i+1,i+2};
+    }
+    if(g.activePanel==Studio::isolatePanel)return {STUDIO_SLIDER+Studio::OH_ISO_MIX,STUDIO_SLIDER+Studio::OH_ISO_FOCUS};
+    switch(g.activePanel){case 1:return {0,4,5,23,24};case 2:return {12};case 3:return {6,7,8};case 4:return {9,10,11};default:return {};}}
+RECT SliderRect(int row,const RECT& c){if(Studio::panel(g.activePanel))return StudioSliderRect(row,c);const bool compact=g.activePanel==2;int y=ToolbarHeight()+(compact?112:120)+row*(compact?44:61);return {c.right-PANEL_W+20,y,c.right-20,y+(compact?22:28)};}
+float SliderValue(int idx){if(IsStudioSlider(idx))return static_cast<float>(g.studio[idx-STUDIO_SLIDER]);switch(idx){case 0:return g.engine.fx.gain.load();case 4:return g.engine.fx.speed.load();case 5:return g.engine.fx.pitch.load();case 6:return g.engine.fx.echoDelayMs.load();case 7:return g.engine.fx.echoFeedback.load();case 8:return g.engine.fx.echoMix.load();case 9:return g.engine.fx.reverbRoom.load();case 10:return g.engine.fx.reverbDamping.load();case 11:return g.engine.fx.reverbMix.load();case 12:return g.engine.fx.eqMaster.load();case 23:return g.engine.fx.resampleRateHz.load();case 24:return g.engine.fx.playbackRateHz.load();default:return idx>=13&&idx<13+EQ_BAND_COUNT?g.engine.fx.eqBandDb[idx-13].load():0.0f;}}
 const wchar_t* SliderName(int idx){static const wchar_t* eqLabels[EQ_BAND_COUNT]={L"31",L"62",L"125",L"250",L"500",L"1K",L"2K",L"4K",L"8K",L"16K"};switch(idx){case 0:return L"Ganancia";case 4:return L"Velocidad";case 5:return L"Tono";case 6:return L"Retardo";case 7:return L"Retroalimentación";case 8:return L"Mezcla";case 9:return L"Tamaño";case 10:return L"Amortiguación";case 11:return L"Mezcla";case 12:return L"Master";case 23:return L"Resample";case 24:return L"Playback rate";default:return idx>=13&&idx<13+EQ_BAND_COUNT?eqLabels[idx-13]:L"";}}
-void ResetSlider(int idx){switch(idx){case 0:g.engine.fx.gain=1.0f;break;case 4:g.engine.fx.speed=1.0f;break;case 5:g.engine.fx.pitch=0.0f;break;case 6:g.engine.fx.echoDelayMs=250.0f;break;case 7:g.engine.fx.echoFeedback=.35f;break;case 8:g.engine.fx.echoMix=0.0f;break;case 9:g.engine.fx.reverbRoom=.60f;break;case 10:g.engine.fx.reverbDamping=.40f;break;case 11:g.engine.fx.reverbMix=0.0f;break;case 12:g.engine.fx.eqMaster=1.0f;break;case 23:g.engine.fx.resampleRateHz=48000.0f;break;case 24:g.engine.fx.playbackRateHz=48000.0f;break;default:if(idx>=13&&idx<13+EQ_BAND_COUNT)g.engine.fx.eqBandDb[idx-13]=0.0f;break;}InvalidateAll();}
-bool PanelValuesChanged(int panel){constexpr float epsilon=.00001f;switch(panel){case 1:return std::abs(g.engine.fx.gain.load()-1.0f)>epsilon||std::abs(g.engine.fx.speed.load()-1.0f)>epsilon||std::abs(g.engine.fx.pitch.load())>epsilon||std::abs(g.engine.fx.resampleRateHz.load()-48000.0f)>.5f||std::abs(g.engine.fx.playbackRateHz.load()-48000.0f)>.5f;case 2:if(std::abs(g.engine.fx.eqMaster.load()-1.0f)>epsilon)return true;for(int band=0;band<EQ_BAND_COUNT;++band)if(std::abs(g.engine.fx.eqBandDb[band].load())>epsilon)return true;return false;case 3:return std::abs(g.engine.fx.echoDelayMs.load()-250.0f)>epsilon||std::abs(g.engine.fx.echoFeedback.load()-.35f)>epsilon||std::abs(g.engine.fx.echoMix.load())>epsilon;case 4:return std::abs(g.engine.fx.reverbRoom.load()-.60f)>epsilon||std::abs(g.engine.fx.reverbDamping.load()-.40f)>epsilon||std::abs(g.engine.fx.reverbMix.load())>epsilon;default:return false;}}
-void ResetPanel(int panel){switch(panel){case 1:ResetSlider(0);ResetSlider(4);ResetSlider(5);ResetSlider(23);ResetSlider(24);g.selectedPanelPreset[1]=-1;break;case 2:ResetSlider(12);for(int band=0;band<EQ_BAND_COUNT;++band)ResetSlider(13+band);g.selectedEqPreset=-1;break;case 3:ResetSlider(6);ResetSlider(7);ResetSlider(8);g.selectedPanelPreset[3]=-1;break;case 4:ResetSlider(9);ResetSlider(10);ResetSlider(11);g.selectedPanelPreset[4]=-1;break;}InvalidateAll();}
-float SliderNormalized(int idx,float v){switch(idx){case 0:return v/2;case 5:return (v+12)/24;case 4:return (v-.5f)/1.5f;case 6:return (v-10)/990;case 23:case 24:return (v-8000)/88000;default:return idx>=13&&idx<13+EQ_BAND_COUNT?(v+12)/24:v;}}
+void ResetSlider(int idx){if(IsStudioSlider(idx)){SetStudioValue(idx-STUDIO_SLIDER,Studio::controls[idx-STUDIO_SLIDER].initial);return;}switch(idx){case 0:g.engine.fx.gain=1.0f;break;case 4:g.engine.fx.speed=1.0f;break;case 5:g.engine.fx.pitch=0.0f;break;case 6:g.engine.fx.echoDelayMs=250.0f;break;case 7:g.engine.fx.echoFeedback=.35f;break;case 8:g.engine.fx.echoMix=0.0f;break;case 9:g.engine.fx.reverbRoom=.60f;break;case 10:g.engine.fx.reverbDamping=.40f;break;case 11:g.engine.fx.reverbMix=0.0f;break;case 12:g.engine.fx.eqMaster=1.0f;break;case 23:g.engine.fx.resampleRateHz=48000.0f;break;case 24:g.engine.fx.playbackRateHz=48000.0f;break;default:if(idx>=13&&idx<13+EQ_BAND_COUNT)g.engine.fx.eqBandDb[idx-13]=0.0f;break;}InvalidateAll();}
+bool PanelValuesChanged(int panel){if(Studio::panel(panel))return Studio::changed(g.studio,panel);constexpr float epsilon=.00001f;switch(panel){case 1:return std::abs(g.engine.fx.gain.load()-1.0f)>epsilon||std::abs(g.engine.fx.speed.load()-1.0f)>epsilon||std::abs(g.engine.fx.pitch.load())>epsilon||std::abs(g.engine.fx.resampleRateHz.load()-48000.0f)>.5f||std::abs(g.engine.fx.playbackRateHz.load()-48000.0f)>.5f;case 2:if(std::abs(g.engine.fx.eqMaster.load()-1.0f)>epsilon)return true;for(int band=0;band<EQ_BAND_COUNT;++band)if(std::abs(g.engine.fx.eqBandDb[band].load())>epsilon)return true;return false;case 3:return std::abs(g.engine.fx.echoDelayMs.load()-250.0f)>epsilon||std::abs(g.engine.fx.echoFeedback.load()-.35f)>epsilon||std::abs(g.engine.fx.echoMix.load())>epsilon;case 4:return std::abs(g.engine.fx.reverbRoom.load()-.60f)>epsilon||std::abs(g.engine.fx.reverbDamping.load()-.40f)>epsilon||std::abs(g.engine.fx.reverbMix.load())>epsilon;default:return false;}}
+void ResetPanel(int panel){if(Studio::panel(panel)){Studio::reset(g.studio,panel);PublishStudio(panel);return;}switch(panel){case 1:ResetSlider(0);ResetSlider(4);ResetSlider(5);ResetSlider(23);ResetSlider(24);g.selectedPanelPreset[1]=-1;break;case 2:ResetSlider(12);for(int band=0;band<EQ_BAND_COUNT;++band)ResetSlider(13+band);g.selectedEqPreset=-1;break;case 3:ResetSlider(6);ResetSlider(7);ResetSlider(8);g.selectedPanelPreset[3]=-1;break;case 4:ResetSlider(9);ResetSlider(10);ResetSlider(11);g.selectedPanelPreset[4]=-1;break;}InvalidateAll();}
+float SliderNormalized(int idx,float v){
+    if(IsStudioSlider(idx)){
+        const auto& spec=Studio::controls[idx-STUDIO_SLIDER];
+        return static_cast<float>((v-spec.low)/(spec.high-spec.low));
+    }
+    switch(idx){case 0:return v/2;case 5:return (v+12)/24;case 4:return (v-.5f)/1.5f;case 6:return (v-10)/990;case 23:case 24:return (v-8000)/88000;default:return idx>=13&&idx<13+EQ_BAND_COUNT?(v+12)/24:v;}}
 RECT SliderKnobRect(int idx,int row,const RECT& c){RECT r=SliderRect(row,c);float t=std::clamp(SliderNormalized(idx,SliderValue(idx)),0.f,1.f);int cy=(r.top+r.bottom)/2,k=r.left+(int)(t*(r.right-r.left));return {k-8,cy-11,k+9,cy+12};}
 RECT PanelCloseRect(const RECT& c){int top=ToolbarHeight();return {c.right-40,top+4,c.right-12,top+30};}
 RECT GlobalBypassRect(const RECT& c){int top=ToolbarHeight(),left=c.right-PANEL_W+20;return {left,top+34,left+78,top+60};}
@@ -765,7 +913,9 @@ RECT EqPresetSelectRect(const RECT& c){int top=ToolbarHeight()+64,left=c.right-P
 RECT EqPresetPlusRect(const RECT& c){RECT select=EqPresetSelectRect(c);return {select.right+4,select.top,select.right+36,select.bottom};}
 RECT EqPresetMinusRect(const RECT& c){RECT plus=EqPresetPlusRect(c);return {plus.right+4,plus.top,plus.right+36,plus.bottom};}
 RECT EqPresetOptionsRect(const RECT& c){RECT minus=EqPresetMinusRect(c);return {minus.right+4,minus.top,c.right-14,minus.bottom};}
-RECT ReorderRowRect(size_t row,const RECT& c){int top=ToolbarHeight()+58+static_cast<int>(row)*52;return {c.right-PANEL_W+14,top,c.right-14,top+42};}
+RECT ReorderRowRect(size_t row,const RECT& c){const int pitch=std::clamp((StudioHeight(c)-50)/PANEL_COUNT,30,52);
+    int top=ToolbarHeight()+50+static_cast<int>(row)*pitch;
+    return {c.right-PANEL_W+14,top,c.right-14,top+pitch-6};}
 RECT ReorderUpRect(size_t row,const RECT& c){RECT r=ReorderRowRect(row,c);return {r.right-68,r.top+5,r.right-38,r.bottom-5};}
 RECT ReorderDownRect(size_t row,const RECT& c){RECT r=ReorderRowRect(row,c);return {r.right-32,r.top+5,r.right-2,r.bottom-5};}
 RECT PanelEffectActionRect(int row,const RECT& c){int top=ToolbarHeight()+52+row*50;return {c.right-PANEL_W+14,top,c.right-14,top+38};}
@@ -776,7 +926,13 @@ RECT EqBandAreaRect(const RECT& c){int top=ToolbarHeight()+136;return {c.right-P
 RECT EqBandCellRect(int band,const RECT& c){RECT area=EqBandAreaRect(c);int width=area.right-area.left,cellLeft=area.left+width*band/EQ_BAND_COUNT,cellRight=area.left+width*(band+1)/EQ_BAND_COUNT;return {cellLeft,area.top+26,cellRight,area.bottom-25};}
 RECT EqBandKnobRect(int band,const RECT& c){RECT cell=EqBandCellRect(band,c);float normalized=std::clamp((g.engine.fx.eqBandDb[band].load()+12.0f)/24.0f,0.0f,1.0f);int x=(cell.left+cell.right)/2,y=cell.bottom-static_cast<int>(normalized*(cell.bottom-cell.top));return {x-8,y-7,x+9,y+8};}
 void SetEqBandFromY(int band,int y,const RECT& c){RECT cell=EqBandCellRect(band,c);float normalized=std::clamp((cell.bottom-y)/static_cast<float>(std::max(1L,cell.bottom-cell.top)),0.0f,1.0f);g.engine.fx.eqBandDb[band]=-12.0f+normalized*24.0f;InvalidateAll();}
-void SetSlider(int idx,int x,const RECT& r){float t=std::clamp((x-r.left)/(float)(r.right-r.left),0.f,1.f);switch(idx){case 0:g.engine.fx.gain=t*2.f;break;case 4:g.engine.fx.speed=.5f+t*1.5f;break;case 5:g.engine.fx.pitch=-12+t*24;break;case 6:g.engine.fx.echoDelayMs=10+t*990;break;case 7:g.engine.fx.echoFeedback=t;break;case 8:g.engine.fx.echoMix=t;break;case 9:g.engine.fx.reverbRoom=t;break;case 10:g.engine.fx.reverbDamping=t;break;case 11:g.engine.fx.reverbMix=t;break;case 12:g.engine.fx.eqMaster=t;break;case 23:g.engine.fx.resampleRateHz=std::round((8000+t*88000)/100)*100;break;case 24:g.engine.fx.playbackRateHz=std::round((8000+t*88000)/100)*100;break;default:if(idx>=13&&idx<13+EQ_BAND_COUNT)g.engine.fx.eqBandDb[idx-13]=-12+t*24;break;}InvalidateAll();}
+void SetSlider(int idx,int x,const RECT& r){
+    float t=std::clamp((x-r.left)/(float)(r.right-r.left),0.f,1.f);
+    if(IsStudioSlider(idx)){
+        const auto& spec=Studio::controls[idx-STUDIO_SLIDER];
+        SetStudioValue(idx-STUDIO_SLIDER,spec.low+t*(spec.high-spec.low));return;
+    }
+    switch(idx){case 0:g.engine.fx.gain=t*2.f;break;case 4:g.engine.fx.speed=.5f+t*1.5f;break;case 5:g.engine.fx.pitch=-12+t*24;break;case 6:g.engine.fx.echoDelayMs=10+t*990;break;case 7:g.engine.fx.echoFeedback=t;break;case 8:g.engine.fx.echoMix=t;break;case 9:g.engine.fx.reverbRoom=t;break;case 10:g.engine.fx.reverbDamping=t;break;case 11:g.engine.fx.reverbMix=t;break;case 12:g.engine.fx.eqMaster=t;break;case 23:g.engine.fx.resampleRateHz=std::round((8000+t*88000)/100)*100;break;case 24:g.engine.fx.playbackRateHz=std::round((8000+t*88000)/100)*100;break;default:if(idx>=13&&idx<13+EQ_BAND_COUNT)g.engine.fx.eqBandDb[idx-13]=-12+t*24;break;}InvalidateAll();}
 
 void ShowPresetSelector(HWND w,const RECT& rect,int panel){HMENU menu=CreatePopupMenu();if(!menu)return;const size_t count=PresetCount(panel);const int selected=SelectedPreset(panel);if(!count)AppendMenuW(menu,MF_STRING|MF_GRAYED,C_EQ_PRESET_BASE,L"(Sin presets)");else for(size_t i=0;i<count;++i){std::wstring name=panel==2?g.eqPresets[i].name:g.panelPresets[panel][i].name;AppendMenuW(menu,MF_STRING|(static_cast<int>(i)==selected?MF_CHECKED:0),C_EQ_PRESET_BASE+static_cast<UINT>(i),MenuSafeName(name).c_str());}POINT point{rect.left,rect.bottom};ClientToScreen(w,&point);UINT command=TrackPopupMenu(menu,TPM_RETURNCMD|TPM_LEFTALIGN|TPM_TOPALIGN|TPM_RIGHTBUTTON,point.x,point.y,0,w,nullptr);DestroyMenu(menu);if(command>=C_EQ_PRESET_BASE&&command<C_EQ_PRESET_BASE+count)ApplyPreset(panel,command-C_EQ_PRESET_BASE);}
 void ShowPresetOptions(HWND w,const RECT& rect,int panel){HMENU menu=CreatePopupMenu();if(!menu)return;AppendMenuW(menu,MF_STRING,1,L"Importar");AppendMenuW(menu,MF_STRING|(SelectedPreset(panel)>=0?0:MF_GRAYED),2,L"Exportar");AppendMenuW(menu,MF_STRING|(PresetCount(panel)>0?0:MF_GRAYED),3,L"Exportar todos");POINT point{rect.left,rect.bottom};ClientToScreen(w,&point);UINT command=TrackPopupMenu(menu,TPM_RETURNCMD|TPM_LEFTALIGN|TPM_TOPALIGN|TPM_RIGHTBUTTON,point.x,point.y,0,w,nullptr);DestroyMenu(menu);if(command==1)ImportPreset(panel);else if(command==2)ExportPreset(panel);else if(command==3)ExportAllPresets(panel);}
@@ -786,6 +942,82 @@ void Fill(HDC dc,RECT r,COLORREF color){HBRUSH b=CreateSolidBrush(color);FillRec
 void FillAlpha(HDC dc,RECT r,COLORREF color,BYTE alpha){if(r.right<=r.left||r.bottom<=r.top)return;HDC layer=CreateCompatibleDC(dc);HBITMAP pixel=CreateCompatibleBitmap(dc,1,1),old=(HBITMAP)SelectObject(layer,pixel);SetPixelV(layer,0,0,color);BLENDFUNCTION blend{AC_SRC_OVER,0,alpha,0};AlphaBlend(dc,r.left,r.top,r.right-r.left,r.bottom-r.top,layer,0,0,1,1,blend);SelectObject(layer,old);DeleteObject(pixel);DeleteDC(layer);}
 void Line(HDC dc,int x1,int y1,int x2,int y2,COLORREF color,int width=1){HPEN p=CreatePen(PS_SOLID,width,color);auto old=SelectObject(dc,p);MoveToEx(dc,x1,y1,nullptr);LineTo(dc,x2,y2);SelectObject(dc,old);DeleteObject(p);}
 std::vector<std::pair<int,RECT>> RecentPanelButtons(const RECT& c){std::vector<std::pair<int,RECT>> result;if(!g.toolbarVisible)return result;int x=c.right-12-static_cast<int>(g.recentPanels.size())*39;for(int panel:g.recentPanels){result.push_back({panel,{x,9,x+32,44}});x+=39;}return result;}
+
+void PaintStudio(HDC dc,const RECT& c,POINT mouse){
+    const int saved=SaveDC(dc);
+    IntersectClipRect(dc,c.right-PANEL_W+1,ToolbarHeight()+94,c.right,c.bottom-StatusHeight());
+    const bool boost=g.activePanel==Studio::boostPanel;
+    const bool clean=g.activePanel==Studio::cleanPanel;
+    if(clean){
+        RECT sel=ToolSelector(c);
+        Fill(dc,sel,PtInRect(&sel,mouse)?RGB(54,59,70):RGB(36,40,49));
+        RECT label{sel.left+9,sel.top,sel.right-27,sel.bottom};
+        TextAt(dc,Studio::tools[g.cleanTool],label,TEXT,DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS);
+        TextAt(dc,L"▼",{sel.right-25,sel.top,sel.right,sel.bottom},MUTED,DT_SINGLELINE|DT_CENTER|DT_VCENTER);
+    }else if(!boost){
+        for(int mode=1;mode<=2;++mode){
+            RECT r=IsolationOption(mode,c);
+            const bool on=g.studio[Studio::OH_ISOLATE]==mode;
+            Fill(dc,r,on?RGB(32,102,107):PtInRect(&r,mouse)?RGB(54,59,70):RGB(36,40,49));
+            TextAt(dc,on?L"●":L"○",{r.left+7,r.top,r.left+24,r.bottom},on?TEXT:MUTED);
+            r.left+=29;
+            TextAt(dc,mode==1?L"Eliminar voz":L"Eliminar música (instrumental)",r,TEXT);
+        }
+    }
+    const auto sliders=VisibleSliders();
+    for(int row=0;row<static_cast<int>(sliders.size());++row){
+        const int idx=sliders[row],param=idx-STUDIO_SLIDER;
+        const auto& spec=Studio::controls[param];
+        const RECT r=StudioSliderRect(row,c);
+        RECT label=StudioLabelRect(row,c);
+        const double v=g.studio[param];
+        wchar_t value[48]{};
+        if(boost)swprintf_s(value,L"%.0f",v);
+        else if(spec.step<1)swprintf_s(value,L"%.1f %ls",v,spec.unit);
+        else swprintf_s(value,L"%.0f %ls",v,spec.unit);
+        RECT number=boost?RECT{r.right+10,label.top,c.right-13,label.bottom}:label;
+        if(!boost)label.right-=88;
+        TextAt(dc,spec.label,label,TEXT,DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);
+        TextAt(dc,value,number,PtInRect(&number,mouse)||v!=spec.initial?ACCENT:MUTED,DT_RIGHT|DT_VCENTER|DT_SINGLELINE);
+        const int cy=(r.top+r.bottom)/2;
+        Line(dc,r.left,cy,r.right,cy,RGB(70,76,90),4);
+        RECT knob=SliderKnobRect(idx,row,c);
+        const int x=(knob.left+knob.right)/2;
+        if(x>r.left)Line(dc,r.left,cy,x,cy,RGB(38,123,140),4);
+        InflateRect(&knob,-2,-3);
+        Fill(dc,knob,ACCENT);
+    }
+    if(boost){
+        const int extra=BoostOverflow(c);
+        if(extra>0){
+            const int top=ToolbarHeight()+96,height=std::max(1,StudioHeight(c)-98);
+            const int thumb=height*height/(height+extra);
+            int y=top+std::min(g.boostScroll,extra)*(height-thumb)/extra;
+            Fill(dc,{c.right-6,y,c.right-3,y+thumb},MUTED);
+        }
+    }else{
+        RECT last=StudioSliderRect(static_cast<int>(sliders.size())-1,c);
+        RECT note{last.left,last.bottom+12,last.right,c.bottom-StatusHeight()-4};
+        if(note.bottom-note.top>=32){
+            std::wstring text;
+            if(clean){
+                int count=0;
+                for(int i=0;i<Studio::OH_CLEAN_COUNT;++i)if(g.studio[Studio::OH_CLEAN_PARAM(i)]>0)++count;
+                text=L"Limpiezas activas ("+std::to_wstring(count)+L"). ";
+                if(g.cleanTool==Studio::OH_DECLIP)text+=L"Reconstruye picos ya saturados y reserva margen de salida.";
+                else if(g.cleanTool==Studio::OH_CLIP)text+=L"Al 100 % limita los picos de esta etapa al techo elegido.";
+                else text+=L"Intensidad 0 desactiva la herramienta seleccionada.";
+            }else{
+                const int mode=static_cast<int>(g.studio[Studio::OH_ISOLATE]);
+                text=mode==1?L"Conserva el acompañamiento. ":mode==2?L"Conserva la voz. ":L"Elige una opción. ";
+                text+=L"Separación aproximada para voz centrada en estéreo. Pulsa de nuevo para desactivar.";
+            }
+            SelectObject(dc,g.fontSmall);
+            TextAt(dc,text.c_str(),note,MUTED,DT_LEFT|DT_WORDBREAK|DT_NOPREFIX);
+        }
+    }
+    RestoreDC(dc,saved);
+}
 
 void PaintApp(HWND w) {
     PAINTSTRUCT ps;HDC out=BeginPaint(w,&ps);RECT c;GetClientRect(w,&c);HDC dc=CreateCompatibleDC(out);HBITMAP bmp=CreateCompatibleBitmap(out,std::max(1L,c.right),std::max(1L,c.bottom)),oldBmp=(HBITMAP)SelectObject(dc,bmp);SelectObject(dc,g.font);Fill(dc,c,BG);
@@ -823,7 +1055,8 @@ void PaintApp(HWND w) {
         }else{
             RECT bypass=GlobalBypassRect(c),reset=GlobalResetRect(c),apply=GlobalApplyRect(c);bool bypassed=PanelBypassed(g.activePanel),resetEnabled=PanelValuesChanged(g.activePanel),applyEnabled=CanApplyPanelEffects(),applyHover=applyEnabled&&PtInRect(&apply,mouse);Fill(dc,bypass,bypassed?RGB(102,62,62):RGB(32,102,107));TextAt(dc,bypassed?L"Bypass":L"Activo",bypass,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,reset,resetEnabled&&PtInRect(&reset,mouse)?RGB(54,59,70):resetEnabled?RGB(39,43,52):RGB(31,34,41));TextAt(dc,L"Reset",reset,resetEnabled?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,apply,applyHover?RGB(54,112,118):applyEnabled?RGB(39,82,88):RGB(36,39,46));TextAt(dc,L"Aplicar",apply,applyEnabled?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
             {RECT select=EqPresetSelectRect(c),plus=EqPresetPlusRect(c),minus=EqPresetMinusRect(c),options=EqPresetOptionsRect(c);Fill(dc,select,PtInRect(&select,mouse)?RGB(54,59,70):RGB(36,40,49));std::wstring selected=SelectedPresetName(g.activePanel);RECT selectText{select.left+8,select.top,select.right-22,select.bottom};TextAt(dc,selected.c_str(),selectText,SelectedPreset(g.activePanel)>=0?TEXT:MUTED,DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);RECT triangle{select.right-22,select.top,select.right,select.bottom};TextAt(dc,L"▼",triangle,MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,plus,PtInRect(&plus,mouse)?RGB(54,59,70):RGB(39,43,52));TextAt(dc,L"+",plus,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);bool canDelete=SelectedPreset(g.activePanel)>=0;Fill(dc,minus,canDelete&&PtInRect(&minus,mouse)?RGB(54,59,70):canDelete?RGB(39,43,52):RGB(31,34,41));TextAt(dc,L"-",minus,canDelete?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,options,PtInRect(&options,mouse)?RGB(54,59,70):RGB(39,43,52));TextAt(dc,L"▼",options,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);}
-            auto sliders=VisibleSliders();for(size_t row=0;row<sliders.size();++row){int idx=sliders[row];RECT r=SliderRect(static_cast<int>(row),c),lab{r.left,r.top-22,r.right,r.top};float v=SliderValue(idx);wchar_t b[80];if(idx==0||idx==12||(idx>=7&&idx<=11))swprintf_s(b,L"%s  %.0f%%",SliderName(idx),v*100);else if(idx>=13&&idx<13+EQ_BAND_COUNT)swprintf_s(b,L"%s  %+.1f dB",SliderName(idx),v);else if(idx==4)swprintf_s(b,L"%s  %.2fx",SliderName(idx),v);else if(idx==5)swprintf_s(b,L"%s  %+.1f st",SliderName(idx),v);else if(idx==6)swprintf_s(b,L"%s  %.0f ms",SliderName(idx),v);else if(idx==23||idx==24)swprintf_s(b,L"%s  %.0f Hz",SliderName(idx),v);else swprintf_s(b,L"%s",SliderName(idx));TextAt(dc,b,lab,TEXT);int cy=(r.top+r.bottom)/2;Line(dc,r.left,cy,r.right,cy,RGB(70,76,90),4);RECT knob=SliderKnobRect(idx,static_cast<int>(row),c);InflateRect(&knob,-2,-3);Fill(dc,knob,ACCENT);}
+            if(Studio::panel(g.activePanel))PaintStudio(dc,c,mouse);
+            else {auto sliders=VisibleSliders();for(size_t row=0;row<sliders.size();++row){int idx=sliders[row];RECT r=SliderRect(static_cast<int>(row),c),lab{r.left,r.top-22,r.right,r.top};float v=SliderValue(idx);wchar_t b[80];if(idx==0||idx==12||(idx>=7&&idx<=11))swprintf_s(b,L"%s  %.0f%%",SliderName(idx),v*100);else if(idx>=13&&idx<13+EQ_BAND_COUNT)swprintf_s(b,L"%s  %+.1f dB",SliderName(idx),v);else if(idx==4)swprintf_s(b,L"%s  %.2fx",SliderName(idx),v);else if(idx==5)swprintf_s(b,L"%s  %+.1f st",SliderName(idx),v);else if(idx==6)swprintf_s(b,L"%s  %.0f ms",SliderName(idx),v);else if(idx==23||idx==24)swprintf_s(b,L"%s  %.0f Hz",SliderName(idx),v);else swprintf_s(b,L"%s",SliderName(idx));TextAt(dc,b,lab,TEXT);int cy=(r.top+r.bottom)/2;Line(dc,r.left,cy,r.right,cy,RGB(70,76,90),4);RECT knob=SliderKnobRect(idx,static_cast<int>(row),c);InflateRect(&knob,-2,-3);Fill(dc,knob,ACCENT);}}
             if(g.activePanel==2){SelectObject(dc,g.fontSmall);for(int band=0;band<EQ_BAND_COUNT;++band){RECT cell=EqBandCellRect(band,c);int x=(cell.left+cell.right)/2,zero=(cell.top+cell.bottom)/2;RECT label{cell.left,cell.top-26,cell.right,cell.top-7};TextAt(dc,SliderName(13+band),label,MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Line(dc,x,cell.top,x,cell.bottom,RGB(70,76,90),4);Line(dc,x-5,zero,x+6,zero,GRID,2);float value=g.engine.fx.eqBandDb[band].load();RECT knob=EqBandKnobRect(band,c);Fill(dc,knob,std::abs(value)<.001f?MUTED:ACCENT);wchar_t valueText[16];swprintf_s(valueText,L"%+.0f",value);RECT valueRect{cell.left,cell.bottom+5,cell.right,cell.bottom+25};TextAt(dc,valueText,valueRect,std::abs(value)<.001f?MUTED:TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);}SelectObject(dc,g.font);}
         }
     }
@@ -897,7 +1130,11 @@ void HandleCommand(UINT id) {
     case C_MENUBAR:g.menuBarVisible=!g.menuBarVisible;PersistBool(L"View",L"MenuBar",g.menuBarVisible);if(g.menuBarVisible){g.menuTemporarilyVisible=false;SetMenu(g.hwnd,g.menu);DrawMenuBar(g.hwnd);InvalidateAll();}else{g.menuTemporarilyVisible=false;PostMessageW(g.hwnd,WM_HIDE_TEMP_MENU,0,0);}break;
     case C_TOOLBAR:g.toolbarVisible=!g.toolbarVisible;PersistBool(L"View",L"Toolbar",g.toolbarVisible);InvalidateAll();break;
     case C_STATUSBAR:g.statusBarVisible=!g.statusBarVisible;PersistBool(L"View",L"StatusBar",g.statusBarVisible);InvalidateAll();break;
-    case C_PANEL_GENERAL:ActivatePanel(1);break;case C_PANEL_EQ:ActivatePanel(2);break;case C_PANEL_ECHO:ActivatePanel(3);break;case C_PANEL_REVERB:ActivatePanel(4);break;case C_PANEL_AUDIO_EFFECTS:ActivatePanel(PANEL_AUDIO_EFFECTS);break;case C_PANEL_REORDER:ActivatePanel(PANEL_REORDER);break;
+    case C_PANEL_GENERAL:ActivatePanel(1);break;case C_PANEL_EQ:ActivatePanel(2);break;case C_PANEL_ECHO:ActivatePanel(3);break;case C_PANEL_REVERB:ActivatePanel(4);break;
+    case C_PANEL_BOOST:ActivatePanel(5);break;
+    case C_PANEL_CLEAN:ActivatePanel(6);break;
+    case C_PANEL_ISOLATE:ActivatePanel(7);break;
+    case C_PANEL_AUDIO_EFFECTS:ActivatePanel(PANEL_AUDIO_EFFECTS);break;case C_PANEL_REORDER:ActivatePanel(PANEL_REORDER);break;
     case C_ABOUT:ShowAboutDialog();break;
     }
     if(g.doc.frames()!=previousFrames){
@@ -912,9 +1149,19 @@ void HandleCommand(UINT id) {
 LRESULT CALLBACK MainProc(HWND w,UINT m,WPARAM wp,LPARAM lp) {
     switch(m){
     case WM_CREATE:SetDark(w);DragAcceptFiles(w,TRUE);return 0;
+    case WM_GETMINMAXINFO:{
+        // Keep the selector, the isolation buttons and all cleanup controls reachable.
+        auto* limits=reinterpret_cast<MINMAXINFO*>(lp);
+        limits->ptMinTrackSize={640,440};
+        return 0;
+    }
     case WM_ERASEBKGND:return 1;
     case WM_PAINT:PaintApp(w);return 0;
-    case WM_SIZE:InvalidateRect(w,nullptr,FALSE);return 0;
+    case WM_SIZE:{
+        RECT c;GetClientRect(w,&c);
+        g.boostScroll=std::min(g.boostScroll,BoostOverflow(c));
+        InvalidateRect(w,nullptr,FALSE);return 0;
+    }
     case WM_TIMER:if(wp==1){if(g.engine.isPlaying()&&!g.engine.isPaused()){size_t position=std::min(g.engine.position(),g.doc.frames());g.cursor=position;if(g.repeatPlayback&&g.doc.hasSelection()&&!g.repeatSelectionArmed&&position>=g.doc.selStart&&position<=g.doc.selEnd){StopPlaybackPreservingCursor();g.repeatSelectionArmed=true;g.repeatSelectionStart=g.doc.selStart;g.repeatSelectionEnd=g.doc.selEnd;size_t start=position>=g.repeatSelectionEnd?g.repeatSelectionStart:position;if(start<g.repeatSelectionEnd)g.engine.play(&g.doc,start,g.repeatSelectionEnd,g.hwnd);}}InvalidateRect(w,nullptr,FALSE);if(!g.engine.isPlaying())KillTimer(w,1);}return 0;
     case WM_AUDIO_FINISHED:g.cursor=std::min(g.engine.position(),g.doc.frames());KillTimer(w,1);g.engine.stop();if(g.repeatPlayback&&!g.doc.samples.empty())RestartRepeatedPlayback();else InvalidateAll();return 0;
     case PluginIpc::kTransportMessage:{
@@ -925,7 +1172,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT m,WPARAM wp,LPARAM lp) {
     }
     case WM_HIDE_TEMP_MENU:if(!g.menuBarVisible){g.menuTemporarilyVisible=false;SetMenu(w,nullptr);DrawMenuBar(w);InvalidateRect(w,nullptr,FALSE);}return 0;
     case WM_COMMAND:HandleCommand(LOWORD(wp));return 0;
-    case WM_INITMENUPOPUP:{HMENU menu=(HMENU)wp;ApplyMenuAvailability(menu);CheckMenuItem(menu,C_MENUBAR,MF_BYCOMMAND|(g.menuBarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_TOOLBAR,MF_BYCOMMAND|(g.toolbarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_STATUSBAR,MF_BYCOMMAND|(g.statusBarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_REPEAT,MF_BYCOMMAND|(g.repeatPlayback?MF_CHECKED:MF_UNCHECKED));for(UINT command=C_PANEL_GENERAL;command<=C_PANEL_REVERB;++command)CheckMenuItem(menu,command,MF_BYCOMMAND|MF_UNCHECKED);CheckMenuItem(menu,C_PANEL_AUDIO_EFFECTS,MF_BYCOMMAND|MF_UNCHECKED);CheckMenuItem(menu,C_PANEL_REORDER,MF_BYCOMMAND|MF_UNCHECKED);if(EffectPanel(g.activePanel)||g.activePanel==PANEL_AUDIO_EFFECTS)CheckMenuItem(menu,PanelCommand(g.activePanel),MF_BYCOMMAND|MF_CHECKED);else if(g.activePanel==PANEL_REORDER)CheckMenuItem(menu,C_PANEL_REORDER,MF_BYCOMMAND|MF_CHECKED);return 0;}
+    case WM_INITMENUPOPUP:{HMENU menu=(HMENU)wp;ApplyMenuAvailability(menu);CheckMenuItem(menu,C_MENUBAR,MF_BYCOMMAND|(g.menuBarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_TOOLBAR,MF_BYCOMMAND|(g.toolbarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_STATUSBAR,MF_BYCOMMAND|(g.statusBarVisible?MF_CHECKED:MF_UNCHECKED));CheckMenuItem(menu,C_REPEAT,MF_BYCOMMAND|(g.repeatPlayback?MF_CHECKED:MF_UNCHECKED));for(int panel:g.panelOrder)CheckMenuItem(menu,PanelCommand(panel),MF_BYCOMMAND|MF_UNCHECKED);CheckMenuItem(menu,C_PANEL_AUDIO_EFFECTS,MF_BYCOMMAND|MF_UNCHECKED);CheckMenuItem(menu,C_PANEL_REORDER,MF_BYCOMMAND|MF_UNCHECKED);if(EffectPanel(g.activePanel)||g.activePanel==PANEL_AUDIO_EFFECTS)CheckMenuItem(menu,PanelCommand(g.activePanel),MF_BYCOMMAND|MF_CHECKED);else if(g.activePanel==PANEL_REORDER)CheckMenuItem(menu,C_PANEL_REORDER,MF_BYCOMMAND|MF_CHECKED);return 0;}
     case WM_EXITMENULOOP:if(g.menuTemporarilyVisible&&!g.menuBarVisible)PostMessageW(w,WM_HIDE_TEMP_MENU,0,0);return 0;
     case WM_ACTIVATEAPP:if(!wp&&g.menuTemporarilyVisible&&!g.menuBarVisible){EndMenu();PostMessageW(w,WM_HIDE_TEMP_MENU,0,0);}break;
     case WM_SYSKEYDOWN:if(!g.menuBarVisible){if(wp==VK_MENU){g.altPending=true;return 0;}g.altPending=false;}break;
@@ -935,16 +1182,49 @@ LRESULT CALLBACK MainProc(HWND w,UINT m,WPARAM wp,LPARAM lp) {
         if(g.toolbarVisible)for(const auto& item:ToolbarItems()){if(PtInRect(&item.mainRect,{x,y})){if(CommandAvailable(item.command))HandleCommand(item.command);return 0;}if(item.menu!=ToolbarMenu::None&&PtInRect(&item.dropRect,{x,y})){if(ToolbarMenuAvailable(item.menu))ShowToolbarMenu(w,item);return 0;}}
         if(g.toolbarVisible)for(auto [panel,rect]:RecentPanelButtons(c))if(PtInRect(&rect,{x,y})){ActivatePanel(panel);return 0;}
         if(PanelVisible()){RECT panelArea{c.right-PANEL_W,ToolbarHeight(),c.right,c.bottom-StatusHeight()};RECT close=PanelCloseRect(c);if(PtInRect(&close,{x,y})){g.activePanel=0;g.activeSlider=-1;g.activeSliderRow=-1;InvalidateAll();return 0;}if(g.activePanel==PANEL_REORDER&&PtInRect(&panelArea,{x,y})){for(size_t row=0;row<g.panelOrder.size();++row){RECT up=ReorderUpRect(row,c),down=ReorderDownRect(row,c);if(PtInRect(&up,{x,y})){MovePanel(row,-1);return 0;}if(PtInRect(&down,{x,y})){MovePanel(row,1);return 0;}}return 0;}if(g.activePanel==PANEL_AUDIO_EFFECTS&&PtInRect(&panelArea,{x,y})){const std::array<std::pair<RECT,UINT>,5> actions={{{PanelEffectActionRect(0,c),C_NORMALIZE},{PanelEffectFadeInRect(c),C_FADE_IN},{PanelEffectFadeOutRect(c),C_FADE_OUT},{PanelEffectActionRect(2,c),C_REVERSE},{PanelEffectActionRect(3,c),C_MUTE_SELECTION}}};for(const auto& [rect,command]:actions)if(PtInRect(&rect,{x,y})){if(CommandAvailable(command))HandleCommand(command);return 0;}return 0;}RECT bypass=GlobalBypassRect(c),reset=GlobalResetRect(c),apply=GlobalApplyRect(c);if(PtInRect(&bypass,{x,y})){TogglePanelBypass(g.activePanel);return 0;}if(PtInRect(&reset,{x,y})){if(PanelValuesChanged(g.activePanel))ResetPanel(g.activePanel);return 0;}if(PtInRect(&apply,{x,y})){if(CanApplyPanelEffects())ApplyPanelEffects();return 0;}if(EffectPanel(g.activePanel)){RECT select=EqPresetSelectRect(c),plus=EqPresetPlusRect(c),minus=EqPresetMinusRect(c),options=EqPresetOptionsRect(c);if(PtInRect(&select,{x,y})){ShowPresetSelector(w,select,g.activePanel);return 0;}if(PtInRect(&plus,{x,y})){AddPreset(g.activePanel);return 0;}if(PtInRect(&minus,{x,y})){DeletePreset(g.activePanel);return 0;}if(PtInRect(&options,{x,y})){ShowPresetOptions(w,options,g.activePanel);return 0;}}
-        auto sliders=VisibleSliders();for(size_t row=0;row<sliders.size();++row){RECT r=SliderRect(static_cast<int>(row),c);InflateRect(&r,0,10);if(PtInRect(&r,{x,y})){g.activeSlider=sliders[row];g.activeSliderRow=static_cast<int>(row);SetCapture(w);SetSlider(g.activeSlider,x,r);return 0;}}if(g.activePanel==2)for(int band=0;band<EQ_BAND_COUNT;++band){RECT cell=EqBandCellRect(band,c);InflateRect(&cell,0,8);if(PtInRect(&cell,{x,y})){g.activeSlider=13+band;g.activeSliderRow=-1;SetCapture(w);SetEqBandFromY(band,y,c);return 0;}}}
+        if(Studio::panel(g.activePanel)&&StudioClick(w,c,{x,y}))return 0;
+        auto sliders=VisibleSliders();
+        for(size_t row=0;row<sliders.size();++row){
+            const int line=static_cast<int>(row);
+            RECT r=SliderRect(line,c),hit=r;
+            if(Studio::panel(g.activePanel)){
+                hit=StudioHitRect(line,c);
+                RECT label=StudioLabelRect(line,c);
+                if(g.activePanel==Studio::boostPanel){label.left=r.right+9;label.right=c.right-8;}
+                if(y>=ToolbarHeight()+94&&y<c.bottom-StatusHeight()&&PtInRect(&label,{x,y})){
+                    const int param=sliders[row]-STUDIO_SLIDER;
+                    const auto& spec=Studio::controls[param];
+                    double value=g.studio[param];
+                    wchar_t prompt[96];
+                    swprintf_s(prompt,L"%ls (%g – %g %ls)",spec.label,spec.low,spec.high,spec.unit);
+                    if(PromptNumber(spec.label,prompt,value,spec.low,spec.high))SetStudioValue(param,value);
+                    return 0;
+                }
+            }else InflateRect(&hit,0,10);
+            if(PtInRect(&hit,{x,y})){g.activeSlider=sliders[row];g.activeSliderRow=static_cast<int>(row);SetCapture(w);SetSlider(g.activeSlider,x,r);return 0;}}if(g.activePanel==2)for(int band=0;band<EQ_BAND_COUNT;++band){RECT cell=EqBandCellRect(band,c);InflateRect(&cell,0,8);if(PtInRect(&cell,{x,y})){g.activeSlider=13+band;g.activeSliderRow=-1;SetCapture(w);SetEqBandFromY(band,y,c);return 0;}}}
         RECT wave=WaveRect(w);if(PtInRect(&wave,{x,y})&&!g.doc.samples.empty()){const int edge=SelectionEdgeAt(x,y,wave);if(edge>=0&&!(GetKeyState(VK_CONTROL)&0x8000)&&!(GetKeyState(VK_SHIFT)&0x8000)){g.selectionEdgeDrag=edge;SetCapture(w);SetCursor(LoadCursorW(nullptr,IDC_SIZEWE));return 0;}size_t f=XToFrame(x,wave);
             if(GetKeyState(VK_CONTROL)&0x8000){StartPlaybackAt(f);return 0;}
             if(GetKeyState(VK_SHIFT)&0x8000){size_t opposite=g.doc.hasSelection()&&g.doc.selEnd>=f?g.doc.selEnd:g.doc.frames();g.cursor=f;g.doc.selStart=f;g.doc.selEnd=opposite;g.doc.normalizeSelection();SeekPausedPlayback(g.cursor);SyncRepeatToCurrentSelection(true);InvalidateAll();return 0;}
             g.dragAnchor=f;g.cursor=f;g.doc.selStart=g.doc.selEnd=f;g.repeatSelectionArmed=false;SeekPausedPlayback(g.cursor);SyncRepeatToCurrentSelection(true);g.selecting=true;SetCapture(w);InvalidateAll();return 0;}break;}
-    case WM_MOUSEMOVE:{int x=GET_X_LPARAM(lp),y=GET_Y_LPARAM(lp);if(g.activeSlider>=0){RECT c;GetClientRect(w,&c);if(g.activeSlider>=13&&g.activeSlider<13+EQ_BAND_COUNT)SetEqBandFromY(g.activeSlider-13,y,c);else{RECT r=SliderRect(g.activeSliderRow,c);SetSlider(g.activeSlider,x,r);}return 0;}if(g.selectionEdgeDrag>=0){RECT wave=WaveRect(w);size_t f=XToFrame(x,wave);if(g.selectionEdgeDrag==0){g.doc.selStart=std::min(f,g.doc.selEnd-1);g.cursor=g.doc.selStart;}else{g.doc.selEnd=std::max(f,g.doc.selStart+1);g.cursor=g.doc.selEnd;}SyncRepeatToCurrentSelection(false);SeekPausedPlayback(g.cursor);SetCursor(LoadCursorW(nullptr,IDC_SIZEWE));InvalidateAll();return 0;}if(g.selecting){RECT wave=WaveRect(w);size_t f=XToFrame(x,wave);g.cursor=f;g.doc.selStart=std::min(g.dragAnchor,f);g.doc.selEnd=std::max(g.dragAnchor,f);SyncRepeatToCurrentSelection(false);SeekPausedPlayback(g.cursor);InvalidateAll();return 0;}RECT client;GetClientRect(w,&client);if(g.toolbarVisible){RECT toolbarArea{0,0,client.right,TOP_H};InvalidateRect(w,&toolbarArea,FALSE);}if(g.activePanel==PANEL_REORDER||g.activePanel==PANEL_AUDIO_EFFECTS){RECT panelArea{client.right-PANEL_W,ToolbarHeight(),client.right,client.bottom-StatusHeight()};InvalidateRect(w,&panelArea,FALSE);}break;}
+    case WM_MOUSEMOVE:{int x=GET_X_LPARAM(lp),y=GET_Y_LPARAM(lp);if(g.activeSlider>=0){RECT c;GetClientRect(w,&c);if(g.activeSlider>=13&&g.activeSlider<13+EQ_BAND_COUNT)SetEqBandFromY(g.activeSlider-13,y,c);else{RECT r=SliderRect(g.activeSliderRow,c);SetSlider(g.activeSlider,x,r);}return 0;}if(g.selectionEdgeDrag>=0){RECT wave=WaveRect(w);size_t f=XToFrame(x,wave);if(g.selectionEdgeDrag==0){g.doc.selStart=std::min(f,g.doc.selEnd-1);g.cursor=g.doc.selStart;}else{g.doc.selEnd=std::max(f,g.doc.selStart+1);g.cursor=g.doc.selEnd;}SyncRepeatToCurrentSelection(false);SeekPausedPlayback(g.cursor);SetCursor(LoadCursorW(nullptr,IDC_SIZEWE));InvalidateAll();return 0;}if(g.selecting){RECT wave=WaveRect(w);size_t f=XToFrame(x,wave);g.cursor=f;g.doc.selStart=std::min(g.dragAnchor,f);g.doc.selEnd=std::max(g.dragAnchor,f);SyncRepeatToCurrentSelection(false);SeekPausedPlayback(g.cursor);InvalidateAll();return 0;}RECT client;GetClientRect(w,&client);if(g.toolbarVisible){RECT toolbarArea{0,0,client.right,TOP_H};InvalidateRect(w,&toolbarArea,FALSE);}if(g.activePanel==PANEL_REORDER||g.activePanel==PANEL_AUDIO_EFFECTS||Studio::panel(g.activePanel)){RECT panelArea{client.right-PANEL_W,ToolbarHeight(),client.right,client.bottom-StatusHeight()};InvalidateRect(w,&panelArea,FALSE);}break;}
     case WM_LBUTTONUP:if(g.selecting||g.activeSlider>=0||g.selectionEdgeDrag>=0){const bool selectionChanged=g.selecting||g.selectionEdgeDrag>=0;g.selecting=false;g.activeSlider=-1;g.activeSliderRow=-1;g.selectionEdgeDrag=-1;ReleaseCapture();if(selectionChanged)SyncRepeatToCurrentSelection(true);InvalidateAll();return 0;}break;
-    case WM_LBUTTONDBLCLK:{POINT p{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};RECT c;GetClientRect(w,&c);if(PanelVisible()){auto sliders=VisibleSliders();for(size_t row=0;row<sliders.size();++row){RECT knob=SliderKnobRect(sliders[row],static_cast<int>(row),c);InflateRect(&knob,5,5);if(PtInRect(&knob,p)){ResetSlider(sliders[row]);return 0;}}if(g.activePanel==2)for(int band=0;band<EQ_BAND_COUNT;++band){RECT knob=EqBandKnobRect(band,c);InflateRect(&knob,5,5);if(PtInRect(&knob,p)){ResetSlider(13+band);return 0;}}}RECT wave=WaveRect(w);if(PtInRect(&wave,p)){g.doc.selectAll();SyncRepeatToCurrentSelection(true);InvalidateAll();}return 0;}
+    case WM_LBUTTONDBLCLK:{POINT p{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};RECT c;GetClientRect(w,&c);if(PanelVisible()){
+        if(Studio::panel(g.activePanel)&&p.x>=c.right-PANEL_W&&(p.y<ToolbarHeight()+94||p.y>=c.bottom-StatusHeight()))return 0;
+        auto sliders=VisibleSliders();for(size_t row=0;row<sliders.size();++row){RECT knob=SliderKnobRect(sliders[row],static_cast<int>(row),c);InflateRect(&knob,5,5);if(PtInRect(&knob,p)){ResetSlider(sliders[row]);return 0;}}if(g.activePanel==2)for(int band=0;band<EQ_BAND_COUNT;++band){RECT knob=EqBandKnobRect(band,c);InflateRect(&knob,5,5);if(PtInRect(&knob,p)){ResetSlider(13+band);return 0;}}}RECT wave=WaveRect(w);if(PtInRect(&wave,p)){g.doc.selectAll();SyncRepeatToCurrentSelection(true);InvalidateAll();}return 0;}
     case WM_RBUTTONUP:{POINT p{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};RECT wave=WaveRect(w);if(PtInRect(&wave,p)){size_t f=XToFrame(p.x,wave);if(GetKeyState(VK_SHIFT)&0x8000){size_t opposite=g.doc.hasSelection()&&g.doc.selStart<=f?g.doc.selStart:0;g.cursor=f;g.doc.selStart=opposite;g.doc.selEnd=f;g.doc.normalizeSelection();SeekPausedPlayback(g.cursor);SyncRepeatToCurrentSelection(true);InvalidateAll();return 0;}if(!g.doc.hasSelection()){g.cursor=f;SeekPausedPlayback(g.cursor);}ClientToScreen(w,&p);ContextMenu(w,p.x,p.y);InvalidateAll();}return 0;}
-    case WM_MOUSEWHEEL:{short d=GET_WHEEL_DELTA_WPARAM(wp);if(GetKeyState(VK_SHIFT)&0x8000){double maxStart=std::max(0.0,g.doc.frames()/48000.0-g.viewSpan);g.viewStart=std::clamp(g.viewStart-(d/120.0)*g.viewSpan*.12,0.0,maxStart);InvalidateAll();}else Zoom(d>0?.75:1.333,g.cursor);return 0;}
+    case WM_MOUSEWHEEL:{short d=GET_WHEEL_DELTA_WPARAM(wp);
+        if(Studio::panel(g.activePanel)){
+            RECT c;GetClientRect(w,&c);
+            POINT pt{GET_X_LPARAM(lp),GET_Y_LPARAM(lp)};ScreenToClient(w,&pt);
+            if(pt.x>=c.right-PANEL_W&&pt.y>=ToolbarHeight()&&pt.y<c.bottom-StatusHeight()){
+                if(g.activePanel==Studio::boostPanel){
+                    g.boostScroll=std::clamp(g.boostScroll+(d>0?-1:1)*BoostPitch(c),0,BoostOverflow(c));
+                    InvalidateAll();
+                }
+                return 0;
+            }
+        }
+        if(GetKeyState(VK_SHIFT)&0x8000){double maxStart=std::max(0.0,g.doc.frames()/48000.0-g.viewSpan);g.viewStart=std::clamp(g.viewStart-(d/120.0)*g.viewSpan*.12,0.0,maxStart);InvalidateAll();}else Zoom(d>0?.75:1.333,g.cursor);return 0;}
     case WM_KEYDOWN:
         // These transport keys must not depend on the outer accelerator loop:
         // tool windows run a nested message pump while a plug-in session exists.
@@ -984,7 +1264,17 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     g.statusBarVisible=GetPrivateProfileIntW(L"View",L"StatusBar",1,g.ini.c_str())!=0;
     g.repeatPlayback=GetPrivateProfileIntW(L"Playback",L"Repeat",0,g.ini.c_str())!=0;
     g.engine.fx.gain=IniFloat(L"Gain",1);g.engine.fx.eqMaster=IniFloat(L"EqMaster",1);for(int band=0;band<EQ_BAND_COUNT;++band){std::wstring key=L"EqBand"+std::to_wstring(band);g.engine.fx.eqBandDb[band]=IniFloat(key.c_str(),0);}g.engine.fx.speed=IniFloat(L"Speed",1);g.engine.fx.pitch=IniFloat(L"Pitch",0);g.engine.fx.resampleRateHz=std::clamp(IniFloat(L"ResampleRateHz",48000),8000.0f,96000.0f);g.engine.fx.playbackRateHz=std::clamp(IniFloat(L"PlaybackRateHz",48000),8000.0f,96000.0f);g.engine.fx.echoDelayMs=IniFloat(L"EchoDelayMs",250);g.engine.fx.echoFeedback=IniFloat(L"EchoFeedback",.35f);g.engine.fx.echoMix=IniFloat(L"EchoMix",0);g.engine.fx.reverbRoom=IniFloat(L"ReverbRoom",.60f);g.engine.fx.reverbDamping=IniFloat(L"ReverbDamping",.40f);g.engine.fx.reverbMix=IniFloat(L"ReverbMix",0);g.engine.fx.generalBypass=GetPrivateProfileIntW(L"Effects",L"Bypass1",0,g.ini.c_str())!=0;g.engine.fx.eqBypass=GetPrivateProfileIntW(L"Effects",L"Bypass2",0,g.ini.c_str())!=0;g.engine.fx.echoBypass=GetPrivateProfileIntW(L"Effects",L"Bypass3",0,g.ini.c_str())!=0;g.engine.fx.reverbBypass=GetPrivateProfileIntW(L"Effects",L"Bypass4",0,g.ini.c_str())!=0;
-    LoadEqPresets();LoadPanelPresets(1);LoadPanelPresets(3);LoadPanelPresets(4);g.menu=BuildMenu();g.hwnd=CreateWindowExW(WS_EX_ACCEPTFILES,L"OHAudioEditorWindow",L"Sin título",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,x,y,cw,ch,nullptr,g.menuBarVisible?g.menu:nullptr,instance,nullptr);if(!g.hwnd)return 1;
+    for(int i=0;i<Studio::OH_COUNT;++i){
+        const auto& spec=Studio::controls[i];
+        g.studio[i]=spec.clamp(IniFloat((L"Studio"+std::to_wstring(i)).c_str(),static_cast<float>(spec.initial)));
+    }
+    g.cleanTool=std::clamp(static_cast<int>(GetPrivateProfileIntW(L"Panels",L"CleanTool",0,g.ini.c_str())),0,Studio::OH_CLEAN_COUNT-1);
+    for(int n=Studio::boostPanel;n<=PANEL_COUNT;++n)
+        PanelBypass(n)->store(GetPrivateProfileIntW(L"Effects",(L"Bypass"+std::to_wstring(n)).c_str(),0,g.ini.c_str())!=0);
+    g.engine.fx.studio.publish(g.studio);
+    LoadEqPresets();
+    for(int n=1;n<=PANEL_COUNT;++n) if(StandardPresetPanel(n)) LoadPanelPresets(n);
+    g.menu=BuildMenu();g.hwnd=CreateWindowExW(WS_EX_ACCEPTFILES,L"OHAudioEditorWindow",L"Sin título",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,x,y,cw,ch,nullptr,g.menuBarVisible?g.menu:nullptr,instance,nullptr);if(!g.hwnd)return 1;
     if(!std::filesystem::exists(g.ffmpeg))ShowAlert(L"Componente faltante",L"No se encontró tools\\ffmpeg.exe. La importación y exportación requieren este componente portable.",false);
     if((mainGeometryLoaded&&GeometryMaximized(L"MainWindow"))||(!mainGeometryLoaded&&GetPrivateProfileIntW(L"Window",L"Maximized",0,g.ini.c_str())))show=SW_SHOWMAXIMIZED;ShowWindow(g.hwnd,show);UpdateWindow(g.hwnd);
     int argc=0;LPWSTR* argv=CommandLineToArgvW(GetCommandLineW(),&argc);if(argc>1)OpenPath(argv[1]);LocalFree(argv);

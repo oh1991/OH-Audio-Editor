@@ -19,6 +19,8 @@ struct AudioEngine::Impl {
     bool initialized = false;
     std::atomic<bool> completionPosted{false};
     soundtouch::SoundTouch timePitch;
+    Studio::Stream studio;
+    Studio::Params studioParams=Studio::defaults();
     std::vector<float> inputBuffer = std::vector<float>(4096 * 2);
     size_t sourcePosition = 0;
     bool inputFinished = false;
@@ -109,6 +111,7 @@ bool AudioEngine::play(AudioDocument* document, size_t start, size_t end, HWND n
     std::fill(impl_->echoBuffer.begin(), impl_->echoBuffer.end(), 0.0f);impl_->echoWrite=0;
     std::fill(impl_->reverbA.begin(), impl_->reverbA.end(), 0.0f);std::fill(impl_->reverbB.begin(), impl_->reverbB.end(), 0.0f);impl_->reverbWriteA=impl_->reverbWriteB=0;std::memset(impl_->reverbDamped,0,sizeof(impl_->reverbDamped));
     impl_->timePitch.clear();
+    impl_->studio.reset();
     impl_->sourcePosition = static_cast<size_t>(position_.load());
     impl_->inputFinished = false;
     impl_->appliedGeneralBypass = fx.generalBypass.load(std::memory_order_relaxed);
@@ -170,6 +173,7 @@ void AudioEngine::seek(size_t position, size_t end) {
     end_ = std::min(end ? end : total, total);
     position_.store(static_cast<double>(std::min(position, end_)), std::memory_order_relaxed);
     impl_->timePitch.clear();
+    impl_->studio.reset();
     impl_->sourcePosition = static_cast<size_t>(position_.load(std::memory_order_relaxed));
     impl_->inputFinished = false;
     impl_->completionPosted = false;
@@ -210,6 +214,7 @@ void AudioEngine::render(float* output, unsigned int frameCount) {
     // own lightweight state so toggling one panel cannot disturb the others.
     if (generalBypass != impl_->appliedGeneralBypass) {
         impl_->timePitch.clear();
+        impl_->studio.reset();
         impl_->sourcePosition = std::min(static_cast<size_t>(position_.load(std::memory_order_relaxed)), end_);
         impl_->inputFinished = false;
         impl_->appliedGeneralBypass = generalBypass;
@@ -244,6 +249,7 @@ void AudioEngine::render(float* output, unsigned int frameCount) {
     }
     if (resampleRate != impl_->appliedResampleRate || playbackRate != impl_->appliedPlaybackRate) {
         impl_->timePitch.clear();
+        impl_->studio.reset();
         impl_->sourcePosition = std::min(static_cast<size_t>(position_.load(std::memory_order_relaxed)), end_);
         impl_->inputFinished = false;
         impl_->timePitch.setRate(playbackRate / 48000.0f);
@@ -293,14 +299,15 @@ void AudioEngine::render(float* output, unsigned int frameCount) {
 
         if (!impl_->inputFinished) {
             const size_t available = impl_->sourcePosition < end_ ? end_ - impl_->sourcePosition : 0;
-            const unsigned int feed = static_cast<unsigned int>(std::min<size_t>(4096, available));
+            fx.studio.read(impl_->studioParams);
+            // Bound the amount of spectral work scheduled at once. Preserve the
+            // old 4096-frame fast path when no new panel is active.
+            const size_t batch = Studio::enabled(impl_->studioParams) ? 1024 : 4096;
+            const unsigned int feed = static_cast<unsigned int>(std::min(batch, available));
             if (feed > 0) {
-                for (unsigned int frame = 0; frame < feed; ++frame) for (int channel = 0; channel < 2; ++channel) {
-                    const int sourceChannel = std::min(channel, doc_->channels - 1);
-                    impl_->inputBuffer[static_cast<size_t>(frame) * 2 + channel] = SampleRateDsp::VirtualResample(
-                        doc_->samples.data(), total, doc_->channels, sourceChannel,
-                        static_cast<double>(impl_->sourcePosition + frame), resampleRate);
-                }
+                impl_->studio.read(doc_->samples.data(),total,doc_->channels,
+                    impl_->sourcePosition,end_,feed,resampleRate,impl_->studioParams,
+                    impl_->inputBuffer.data());
                 impl_->timePitch.putSamples(impl_->inputBuffer.data(), feed);
                 impl_->sourcePosition += feed;
             }

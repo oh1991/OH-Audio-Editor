@@ -5,11 +5,35 @@ Editor de audio nativo para Windows 10/11, construido en C++20 con MSVC. Usa pro
 ## Compilar
 
 ```powershell
-cmake -S . -B build -A x64
-cmake --build build --config Release
+cmake -S . -B build-x64 -A x64
+cmake --build build-x64 --config Release
+ctest --test-dir build-x64 -C Release --output-on-failure
+cmake --install build-x64 --config Release --prefix portable-x64
 ```
 
 MSVC se configura explícitamente con `/utf-8` en `CMakeLists.txt` y el runtime se enlaza estáticamente. El ejecutable espera `tools/ffmpeg.exe` a su lado en el paquete portable.
+
+Usa una carpeta de compilación nueva para evitar reutilizar cachés de otras máquinas. Si falta `third_party/soundtouch`, CMake obtiene una revisión fija de SoundTouch 2.4.1 con Git durante la configuración. Para compilar sin red, proporciona la ruta al código local con `-DOH_SOUNDTOUCH_DIR="C:/ruta/soundtouch"`. Si no están las fuentes del SDK VST3, se conserva el proceso auxiliar x64 ya incluido en `dist`. No se descargan dependencias al ejecutar el editor.
+
+## Paneles de procesamiento 5 a 7
+
+| Atajo inicial | Panel | Uso |
+|---|---|---|
+| `5` | Potenciador | Fidelidad, Ambiente, 3D Surround, Dynamic boost, Hyperbass, Epicenter Bass, 8D Sound, Bass Booster, Subwoofer, Tweeter y Super Tweeter. Cada intensidad va de 0 a 100. |
+| `6` | Limpiar | Selecciona una de las 17 herramientas y ajusta su intensidad y los dos controles específicos. Se pueden acumular varias limpiezas. El menú conserva los ajustes al cambiar de herramienta y muestra el porcentaje activo de cada una. |
+| `7` | Aislamiento | Eliminar voz conserva el acompañamiento. Eliminar música (instrumental) conserva la voz. Ajusta la intensidad y el enfoque central. Otra pulsación sobre el modo activo lo desactiva. |
+
+Las herramientas de limpieza son Ruido de voz, Ruido de música, Clics, Golpes, Pop, Aliento, Sangrado, Recorte, Crujidos, Clip, Sibilancia (ess), Zumbido eléctrico, Plosive, Reverberación (eco), Crujido de ropa, Viento y Chasquidos bucales. Recorte intenta reconstruir los picos ya saturados y reserva margen de salida. Clip limita el nivel a la salida de esta etapa, antes de otros efectos. El aislamiento usa una máscara espectral y la posición estéreo. Puede dejar voces laterales o afectar instrumentos centrados y ofrece menos separación en mono.
+
+Los paneles comparten el gestor de presets, el orden, los accesos recientes y el bypass independiente. Pulsa el valor para introducir un número, haz doble clic en la perilla para restaurarlo y usa la rueda sobre el Potenciador si falta altura. Para guardar el audio procesado usa **Aplicar** y luego **Guardar**. Aplicar procesa la selección o todo el documento y crea un paso de deshacer. Los nuevos paneles utilizados pasan a bypass al terminar para evitar aplicar el mismo efecto de nuevo al escuchar. Los valores se conservan.
+
+El motor de estos tres paneles usa cálculo de doble precisión sobre la línea de tiempo de 48 kHz. La escucha y la aplicación comparten el procesamiento de entrada con compensación de retardo. Las pruebas del motor también se pueden ejecutar sin Windows, FFmpeg ni SDK externos.
+
+```sh
+cmake -S . -B build-dsp -DOH_DSP_ONLY=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build-dsp --config Release
+ctest --test-dir build-dsp -C Release --output-on-failure
+```
 
 ## Funciones
 
@@ -56,4 +80,4 @@ MSVC se configura explícitamente con `/utf-8` en `CMakeLists.txt` y el runtime 
 
 ## Distribución
 
-La carpeta `dist/OH Audio Editor` es autocontenida. Puede copiarse completa a otra PC con Windows 10/11 x64; no requiere instalar Visual C++ ni FFmpeg.
+La carpeta `portable-x64` creada por el comando de instalación contiene la compilación actual y sus componentes para Windows 10/11 x64. Copia la carpeta completa. Los binarios históricos de `dist/OH Audio Editor` pueden corresponder a una versión anterior.

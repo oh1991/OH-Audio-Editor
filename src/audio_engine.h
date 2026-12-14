@@ -1,5 +1,6 @@
 #pragma once
 #include "audio_document.h"
+#include "studio_effects.h"
 #include <windows.h>
 #include <array>
 #include <atomic>
@@ -7,6 +8,7 @@
 #include <string>
 
 struct RealtimeEffects {
+    Studio::Settings studio;
     std::atomic<bool> generalBypass{false};
     std::atomic<bool> eqBypass{false};
     std::atomic<bool> echoBypass{false};
