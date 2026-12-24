@@ -1,0 +1,23 @@
+name: Build Windows x64
+on:
+  push:
+    branches: [build/silencios-x64]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B out -A x64
+      - run: cmake --build out --config Release --target OH_Audio_Editor --parallel
+      - run: cmake --build out --config Debug --target silence_test
+      - run: ctest --test-dir out -C Debug -R "^silence$" --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            out/Release/OH Audio Editor.exe
+            out/Release/SoundTouch.dll
