@@ -253,7 +253,7 @@ bool ReadRssEnclosure(const std::wstring& path, std::wstring& source, std::wstri
 }
 
 bool DecodeWithFFmpeg(const std::wstring& ffmpeg, const std::wstring& source, std::vector<float>& decoded,
-                      std::wstring& error, const AudioProgressCallback& progress) {
+                      std::wstring& error, const AudioProgressCallback& progress, size_t maxFrames = 0) {
     std::vector<char> buffer;
     try {
         buffer.resize(1u << 20);
@@ -262,6 +262,7 @@ bool DecodeWithFFmpeg(const std::wstring& ffmpeg, const std::wstring& source, st
         return false;
     }
     const std::wstring command = Quote(ffmpeg) + L" -hide_banner -loglevel error -y -i " + Quote(source) +
+        (maxFrames ? L" -af aresample=48000,atrim=end_sample=" + std::to_wstring(maxFrames) : std::wstring{}) +
         L" -vn -ac 2 -ar 48000 -f f32le pipe:1";
     PipedProcess child;
     if (!StartPipedProcess(command, false, child, error)) return false;
@@ -781,4 +782,9 @@ bool SaveAudioWithFFmpeg(const std::wstring& ffmpeg, const std::wstring& output,
     const bool ok = EncodeFromMemory(ffmpeg,staged.wstring(),source,byteCount,doc.sampleRate,doc.channels,opts,error,progress,15,98);
     if (!ok) { DeleteFileW(staged.c_str()); return false; }
     if(!Report(progress,99,L"Finalizando guardado…",error)){DeleteFileW(staged.c_str());return false;}if(!CommitOutput(staged,output,error))return false;return Report(progress,100,L"Audio guardado.",error);
+}
+
+bool LoadPauseClip(const std::wstring& ffmpeg, const std::wstring& path, size_t frames,
+                   std::vector<float>& clip, std::wstring& error) {
+    return frames && DecodeWithFFmpeg(ffmpeg, path, clip, error, {}, frames);
 }

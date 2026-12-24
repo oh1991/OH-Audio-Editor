@@ -19,6 +19,7 @@
 #include <vector>
 #include "SoundTouch.h"
 #include "audio_document.h"
+#include "silence.h"
 #include "audio_export_profiles.h"
 #include "audio_engine.h"
 #include "equalizer_dsp.h"
@@ -1052,6 +1053,7 @@ void PaintApp(HWND w) {
             drawAction(PanelEffectFadeInRect(c),C_FADE_IN,L"Entrada");drawAction(PanelEffectFadeOutRect(c),C_FADE_OUT,L"Salida");
             drawAction(PanelEffectActionRect(2,c),C_REVERSE,L"Reversa");
             drawAction(PanelEffectActionRect(3,c),C_MUTE_SELECTION,L"Silenciar");
+            drawAction(PanelEffectActionRect(4,c),C_PAUSES,L"Control de silencios…");
         }else{
             RECT bypass=GlobalBypassRect(c),reset=GlobalResetRect(c),apply=GlobalApplyRect(c);bool bypassed=PanelBypassed(g.activePanel),resetEnabled=PanelValuesChanged(g.activePanel),applyEnabled=CanApplyPanelEffects(),applyHover=applyEnabled&&PtInRect(&apply,mouse);Fill(dc,bypass,bypassed?RGB(102,62,62):RGB(32,102,107));TextAt(dc,bypassed?L"Bypass":L"Activo",bypass,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,reset,resetEnabled&&PtInRect(&reset,mouse)?RGB(54,59,70):resetEnabled?RGB(39,43,52):RGB(31,34,41));TextAt(dc,L"Reset",reset,resetEnabled?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,apply,applyHover?RGB(54,112,118):applyEnabled?RGB(39,82,88):RGB(36,39,46));TextAt(dc,L"Aplicar",apply,applyEnabled?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);
             {RECT select=EqPresetSelectRect(c),plus=EqPresetPlusRect(c),minus=EqPresetMinusRect(c),options=EqPresetOptionsRect(c);Fill(dc,select,PtInRect(&select,mouse)?RGB(54,59,70):RGB(36,40,49));std::wstring selected=SelectedPresetName(g.activePanel);RECT selectText{select.left+8,select.top,select.right-22,select.bottom};TextAt(dc,selected.c_str(),selectText,SelectedPreset(g.activePanel)>=0?TEXT:MUTED,DT_LEFT|DT_VCENTER|DT_SINGLELINE|DT_END_ELLIPSIS);RECT triangle{select.right-22,select.top,select.right,select.bottom};TextAt(dc,L"▼",triangle,MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,plus,PtInRect(&plus,mouse)?RGB(54,59,70):RGB(39,43,52));TextAt(dc,L"+",plus,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);bool canDelete=SelectedPreset(g.activePanel)>=0;Fill(dc,minus,canDelete&&PtInRect(&minus,mouse)?RGB(54,59,70):canDelete?RGB(39,43,52):RGB(31,34,41));TextAt(dc,L"-",minus,canDelete?TEXT:MUTED,DT_CENTER|DT_VCENTER|DT_SINGLELINE);Fill(dc,options,PtInRect(&options,mouse)?RGB(54,59,70):RGB(39,43,52));TextAt(dc,L"▼",options,TEXT,DT_CENTER|DT_VCENTER|DT_SINGLELINE);}
@@ -1069,7 +1071,7 @@ void PaintApp(HWND w) {
 
 bool ClipboardAudioAvailable(){return !g.doc.clipboard.empty()||IsClipboardFormatAvailable(RegisterClipboardFormatW(L"OH_AUDIO_EDITOR_PCM_F32_V1"));}
 bool CommandAvailable(UINT id){const bool audio=!g.doc.samples.empty(),selection=g.doc.hasSelection();switch(id){
-    case C_SAVE:case C_SAVE_AS:case C_SELECT_ALL:case C_PLAY:case C_PLAY_START:case C_HOME:case C_END:case C_ZOOM_ALL:case C_ZOOM_CONTEXT:case C_NORMALIZE:case C_REVERSE:case C_GAIN:return audio;
+    case C_SAVE:case C_SAVE_AS:case C_SELECT_ALL:case C_PLAY:case C_PLAY_START:case C_HOME:case C_END:case C_ZOOM_ALL:case C_ZOOM_CONTEXT:case C_NORMALIZE:case C_REVERSE:case C_GAIN:case C_PAUSES:return audio;
     case C_SET_SEL_START:return audio&&g.cursor<(selection?g.doc.selEnd:g.doc.frames())&&(!selection||g.cursor!=g.doc.selStart);
     case C_SET_SEL_END:return audio&&g.cursor>(selection?g.doc.selStart:0)&&(!selection||g.cursor!=g.doc.selEnd);
     case C_SAVE_SEL:case C_CUT:case C_COPY:case C_DELETE:case C_ZOOM_SEL:case C_PLAY_SEL_START:case C_MUTE_SELECTION:return selection;
@@ -1094,6 +1096,136 @@ void ShowToolbarMenu(HWND w,const ToolbarItem& item){
 void PersistBool(const wchar_t* section,const wchar_t* key,bool value){WritePrivateProfileStringW(section,key,value?L"1":L"0",g.ini.c_str());WritePrivateProfileStringW(nullptr,nullptr,nullptr,g.ini.c_str());}
 void HideTemporaryMenu(HWND w){if(!g.menuBarVisible&&g.menuTemporarilyVisible){g.menuTemporarilyVisible=false;SetMenu(w,nullptr);DrawMenuBar(w);InvalidateRect(w,nullptr,FALSE);}}
 void ShowTemporaryMenu(HWND w){if(!g.menuBarVisible&&!g.menuTemporarilyVisible){g.menuTemporarilyVisible=true;SetMenu(w,g.menu);DrawMenuBar(w);InvalidateRect(w,nullptr,FALSE);PostMessageW(w,WM_SYSCOMMAND,SC_KEYMENU,0);}}
+
+static int PauseChoice(HWND w, int id) {
+    return int(SendDlgItemMessageW(w,id,CB_GETCURSEL,0,0));
+}
+
+static void UpdatePauseControls(HWND w) {
+    int action = PauseChoice(w,205);
+    bool file = TabCtrl_GetCurSel(GetDlgItem(w,208)) == 1;
+    EnableWindow(GetDlgItem(w,204),PauseChoice(w,203)!=0);
+    for (int id=206; id<=216; ++id) {
+        bool visible = id<=207 ? action==1 :
+            action==2 && (id==208 || id==216 || (id>=213)==file);
+        ShowWindow(GetDlgItem(w,id),visible ? SW_SHOW : SW_HIDE);
+    }
+}
+
+static bool ApplyPauses(HWND w) {
+    auto warn = [w](const std::wstring& message) {
+        MessageBoxW(w,message.c_str(),L"Control de silencios",MB_OK|MB_ICONWARNING);
+        return false;
+    };
+    auto read = [&](int id,int low,int high,int& dest) {
+        BOOL ok = FALSE;
+        int value = int(GetDlgItemInt(w,id,&ok,TRUE));
+        if (!ok || value<low || value>high) {
+            warn(L"Introduce un número entero entre "+std::to_wstring(low)+L" y "+std::to_wstring(high)+L".");
+            SetFocus(GetDlgItem(w,id));
+            return false;
+        }
+        dest = value;
+        return true;
+    };
+    pauses::Settings s;
+    s.filter = PauseChoice(w,203);
+    int action = PauseChoice(w,205);
+    if (action==1) s.mode = pauses::Mode::Resize;
+    if (action==2) s.mode = TabCtrl_GetCurSel(GetDlgItem(w,208))==1 ? pauses::Mode::File : pauses::Mode::Tone;
+    if (!read(201,-96,-1,s.db) || !read(202,1,3600000,s.minimum) ||
+        (s.filter && !read(204,1,3600000,s.limit)) ||
+        (action==1 && !read(207,1,3600000,s.duration)) ||
+        (s.mode==pauses::Mode::Tone && (!read(210,20,20000,s.hz) || !read(212,1,100,s.volume)))) return false;
+
+    auto& doc = g.doc;
+    const bool selected = doc.hasSelection();
+    size_t first = selected ? doc.selStart : 0;
+    size_t end = selected ? doc.selEnd : doc.frames();
+    auto gaps = pauses::detect(doc.samples,first,end,s);
+    if (gaps.empty()) return warn(L"No hay silencios que cumplan estos criterios.");
+    std::vector<float> clip;
+    if (s.mode==pauses::Mode::File) {
+        std::wstring path(32768,0),error;
+        path.resize(GetDlgItemTextW(w,213,path.data(),32768));
+        if (path.empty()) return warn(L"Selecciona un archivo de audio.");
+        size_t longest = 0;
+        for (auto gap : gaps) longest = std::max(longest,gap.length);
+        if (!LoadPauseClip(g.ffmpeg,path,longest,clip,error)) return warn(error);
+    }
+    auto result = pauses::render(doc.samples,gaps,s,clip);
+    size_t tail = doc.frames()-end;
+    doc.undoStack.push_back(std::move(doc.samples));
+    if (doc.undoStack.size()>20) doc.undoStack.erase(doc.undoStack.begin());
+    doc.redoStack.clear();
+    doc.samples = std::move(result);
+    doc.invalidateWaveform();
+    doc.modified = true;
+    if (selected) doc.selEnd = doc.frames()-tail;
+    else doc.clearSelection();
+    g.cursor = first;
+    g.viewStart = 0;
+    g.viewSpan = std::max(.01,doc.frames()/48000.);
+    InvalidateAll();
+    return true;
+}
+
+static INT_PTR CALLBACK PauseDialog(HWND w,UINT msg,WPARAM wp,LPARAM lp) {
+    if (msg==WM_INITDIALOG) {
+        SetDlgItemTextW(w,200,g.doc.hasSelection()?L"Aplicar a la selección actual":L"Aplicar a toda la pista");
+        for (auto label : {L"Todos los silencios",L"Silencios inferiores a",L"Silencios mayores a"})
+            SendDlgItemMessageW(w,203,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(label));
+        for (auto label : {L"Eliminar silencios",L"Cambiar la duración del silencio",L"Reemplazar por sonido"})
+            SendDlgItemMessageW(w,205,CB_ADDSTRING,0,reinterpret_cast<LPARAM>(label));
+        for (int id : {203,205}) SendDlgItemMessageW(w,id,CB_SETCURSEL,0,0);
+        SetWindowPos(GetDlgItem(w,208),HWND_BOTTOM,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
+        SetDlgItemInt(w,201,-45,TRUE);
+        SetDlgItemInt(w,202,50,FALSE);
+        SetDlgItemInt(w,204,500,FALSE);
+        SetDlgItemInt(w,207,250,FALSE);
+        SetDlgItemInt(w,210,1000,FALSE);
+        SetDlgItemInt(w,212,20,FALSE);
+        int index = 0;
+        for (auto label : {L"Beep",L"Archivo"}) {
+            TCITEMW item{};
+            item.mask = TCIF_TEXT;
+            item.pszText = const_cast<wchar_t*>(label);
+            SendDlgItemMessageW(w,208,TCM_INSERTITEMW,index++,reinterpret_cast<LPARAM>(&item));
+        }
+        UpdatePauseControls(w);
+        return TRUE;
+    }
+    if (msg==WM_NOTIFY && reinterpret_cast<NMHDR*>(lp)->code==TCN_SELCHANGE) {
+        UpdatePauseControls(w);
+        return TRUE;
+    }
+    if (msg!=WM_COMMAND) return FALSE;
+    switch (LOWORD(wp)) {
+    case 203: case 205:
+        if (HIWORD(wp)==CBN_SELCHANGE) UpdatePauseControls(w);
+        return TRUE;
+    case 214: {
+        wchar_t path[32768]{};
+        OPENFILENAMEW o{sizeof(o)};
+        o.hwndOwner=w;
+        o.lpstrFile=path;
+        o.nMaxFile=32768;
+        o.lpstrFilter=L"Audio\0*.wav;*.mp3;*.flac;*.ogg;*.m4a;*.aac;*.opus\0Todos los archivos\0*.*\0";
+        o.Flags=OFN_FILEMUSTEXIST|OFN_NOCHANGEDIR;
+        if (GetOpenFileNameW(&o)) SetDlgItemTextW(w,213,path);
+        return TRUE;
+    }
+    case IDOK:
+        try {
+            if (ApplyPauses(w)) EndDialog(w,IDOK);
+        } catch (const std::exception&) {
+            MessageBoxW(w,L"No se pudo generar el audio. Prueba una duración o selección menor.",L"Silencios",MB_ICONERROR);
+        }
+        return TRUE;
+    case IDCANCEL: EndDialog(w,IDCANCEL); return TRUE;
+    }
+    return FALSE;
+}
 
 void HandleCommand(UINT id) {
     if(id>=C_RECENT_BASE&&id<C_RECENT_BASE+8){size_t index=id-C_RECENT_BASE;if(index<g.recentFiles.size())OpenPath(g.recentFiles[index]);return;}
@@ -1123,6 +1255,11 @@ void HandleCommand(UINT id) {
     case C_NORMALIZE:StopPlaybackPreservingCursor();g.doc.normalize();InvalidateAll();break;case C_REVERSE:StopPlaybackPreservingCursor();g.doc.reverse();InvalidateAll();break;
     case C_FADE_IN:StopPlaybackPreservingCursor();g.doc.fade(true);InvalidateAll();break;case C_FADE_OUT:StopPlaybackPreservingCursor();g.doc.fade(false);InvalidateAll();break;
     case C_GAIN:{double db=0;if(PromptNumber(L"Amplificar",L"Ganancia en dB (-60 a +24):",db,-60,24)){StopPlaybackPreservingCursor();g.doc.applyGain((float)std::pow(10.0,db/20));InvalidateAll();}}break;
+    case C_PAUSES:
+        StopPlaybackPreservingCursor();
+        g.doc.normalizeSelection();
+        DialogBoxW(g.instance,MAKEINTRESOURCEW(IDD_PAUSES),g.hwnd,PauseDialog);
+        break;
     case C_MUTE_SELECTION:StopPlaybackPreservingCursor();g.doc.silenceSelection();InvalidateAll();break;
     case C_VST:RunVst();break;
     case C_BATCH_CONVERT:{const auto context=MakeToolDialogsContext();ShowBatchConversionDialog(context);}break;
@@ -1181,7 +1318,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT m,WPARAM wp,LPARAM lp) {
     case WM_LBUTTONDOWN:{SetFocus(w);int x=GET_X_LPARAM(lp),y=GET_Y_LPARAM(lp);RECT c;GetClientRect(w,&c);
         if(g.toolbarVisible)for(const auto& item:ToolbarItems()){if(PtInRect(&item.mainRect,{x,y})){if(CommandAvailable(item.command))HandleCommand(item.command);return 0;}if(item.menu!=ToolbarMenu::None&&PtInRect(&item.dropRect,{x,y})){if(ToolbarMenuAvailable(item.menu))ShowToolbarMenu(w,item);return 0;}}
         if(g.toolbarVisible)for(auto [panel,rect]:RecentPanelButtons(c))if(PtInRect(&rect,{x,y})){ActivatePanel(panel);return 0;}
-        if(PanelVisible()){RECT panelArea{c.right-PANEL_W,ToolbarHeight(),c.right,c.bottom-StatusHeight()};RECT close=PanelCloseRect(c);if(PtInRect(&close,{x,y})){g.activePanel=0;g.activeSlider=-1;g.activeSliderRow=-1;InvalidateAll();return 0;}if(g.activePanel==PANEL_REORDER&&PtInRect(&panelArea,{x,y})){for(size_t row=0;row<g.panelOrder.size();++row){RECT up=ReorderUpRect(row,c),down=ReorderDownRect(row,c);if(PtInRect(&up,{x,y})){MovePanel(row,-1);return 0;}if(PtInRect(&down,{x,y})){MovePanel(row,1);return 0;}}return 0;}if(g.activePanel==PANEL_AUDIO_EFFECTS&&PtInRect(&panelArea,{x,y})){const std::array<std::pair<RECT,UINT>,5> actions={{{PanelEffectActionRect(0,c),C_NORMALIZE},{PanelEffectFadeInRect(c),C_FADE_IN},{PanelEffectFadeOutRect(c),C_FADE_OUT},{PanelEffectActionRect(2,c),C_REVERSE},{PanelEffectActionRect(3,c),C_MUTE_SELECTION}}};for(const auto& [rect,command]:actions)if(PtInRect(&rect,{x,y})){if(CommandAvailable(command))HandleCommand(command);return 0;}return 0;}RECT bypass=GlobalBypassRect(c),reset=GlobalResetRect(c),apply=GlobalApplyRect(c);if(PtInRect(&bypass,{x,y})){TogglePanelBypass(g.activePanel);return 0;}if(PtInRect(&reset,{x,y})){if(PanelValuesChanged(g.activePanel))ResetPanel(g.activePanel);return 0;}if(PtInRect(&apply,{x,y})){if(CanApplyPanelEffects())ApplyPanelEffects();return 0;}if(EffectPanel(g.activePanel)){RECT select=EqPresetSelectRect(c),plus=EqPresetPlusRect(c),minus=EqPresetMinusRect(c),options=EqPresetOptionsRect(c);if(PtInRect(&select,{x,y})){ShowPresetSelector(w,select,g.activePanel);return 0;}if(PtInRect(&plus,{x,y})){AddPreset(g.activePanel);return 0;}if(PtInRect(&minus,{x,y})){DeletePreset(g.activePanel);return 0;}if(PtInRect(&options,{x,y})){ShowPresetOptions(w,options,g.activePanel);return 0;}}
+        if(PanelVisible()){RECT panelArea{c.right-PANEL_W,ToolbarHeight(),c.right,c.bottom-StatusHeight()};RECT close=PanelCloseRect(c);if(PtInRect(&close,{x,y})){g.activePanel=0;g.activeSlider=-1;g.activeSliderRow=-1;InvalidateAll();return 0;}if(g.activePanel==PANEL_REORDER&&PtInRect(&panelArea,{x,y})){for(size_t row=0;row<g.panelOrder.size();++row){RECT up=ReorderUpRect(row,c),down=ReorderDownRect(row,c);if(PtInRect(&up,{x,y})){MovePanel(row,-1);return 0;}if(PtInRect(&down,{x,y})){MovePanel(row,1);return 0;}}return 0;}if(g.activePanel==PANEL_AUDIO_EFFECTS&&PtInRect(&panelArea,{x,y})){const std::array<std::pair<RECT,UINT>,6> actions={{{PanelEffectActionRect(0,c),C_NORMALIZE},{PanelEffectFadeInRect(c),C_FADE_IN},{PanelEffectFadeOutRect(c),C_FADE_OUT},{PanelEffectActionRect(2,c),C_REVERSE},{PanelEffectActionRect(3,c),C_MUTE_SELECTION},{PanelEffectActionRect(4,c),C_PAUSES}}};for(const auto& [rect,command]:actions)if(PtInRect(&rect,{x,y})){if(CommandAvailable(command))HandleCommand(command);return 0;}return 0;}RECT bypass=GlobalBypassRect(c),reset=GlobalResetRect(c),apply=GlobalApplyRect(c);if(PtInRect(&bypass,{x,y})){TogglePanelBypass(g.activePanel);return 0;}if(PtInRect(&reset,{x,y})){if(PanelValuesChanged(g.activePanel))ResetPanel(g.activePanel);return 0;}if(PtInRect(&apply,{x,y})){if(CanApplyPanelEffects())ApplyPanelEffects();return 0;}if(EffectPanel(g.activePanel)){RECT select=EqPresetSelectRect(c),plus=EqPresetPlusRect(c),minus=EqPresetMinusRect(c),options=EqPresetOptionsRect(c);if(PtInRect(&select,{x,y})){ShowPresetSelector(w,select,g.activePanel);return 0;}if(PtInRect(&plus,{x,y})){AddPreset(g.activePanel);return 0;}if(PtInRect(&minus,{x,y})){DeletePreset(g.activePanel);return 0;}if(PtInRect(&options,{x,y})){ShowPresetOptions(w,options,g.activePanel);return 0;}}
         if(Studio::panel(g.activePanel)&&StudioClick(w,c,{x,y}))return 0;
         auto sliders=VisibleSliders();
         for(size_t row=0;row<sliders.size();++row){
@@ -1244,7 +1381,7 @@ LRESULT CALLBACK MainProc(HWND w,UINT m,WPARAM wp,LPARAM lp) {
 int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     SetProcessDPIAware();g.instance=instance;wchar_t exe[MAX_PATH];GetModuleFileNameW(nullptr,exe,MAX_PATH);g.exeDir=std::filesystem::path(exe).parent_path().wstring();g.ini=g.exeDir+L"\\settings.ini";
     g.ffmpeg=g.exeDir+L"\\tools\\ffmpeg.exe";if(!std::filesystem::exists(g.ffmpeg)){auto dev=std::filesystem::path(g.exeDir).parent_path().parent_path()/L"third_party/ffmpeg-9.0.1-essentials_build/bin/ffmpeg.exe";if(std::filesystem::exists(dev))g.ffmpeg=dev.wstring();}
-    INITCOMMONCONTROLSEX ic{sizeof(ic),ICC_STANDARD_CLASSES|ICC_BAR_CLASSES};InitCommonControlsEx(&ic);OleInitialize(nullptr);
+    INITCOMMONCONTROLSEX ic{sizeof(ic),ICC_TAB_CLASSES|ICC_STANDARD_CLASSES|ICC_BAR_CLASSES};InitCommonControlsEx(&ic);OleInitialize(nullptr);
     NONCLIENTMETRICSW ncm{sizeof(ncm)};SystemParametersInfoW(SPI_GETNONCLIENTMETRICS,sizeof(ncm),&ncm,0);ncm.lfMessageFont.lfHeight=-16;wcscpy_s(ncm.lfMessageFont.lfFaceName,L"Segoe UI");g.font=CreateFontIndirectW(&ncm.lfMessageFont);ncm.lfMessageFont.lfWeight=FW_SEMIBOLD;g.fontBold=CreateFontIndirectW(&ncm.lfMessageFont);ncm.lfMessageFont.lfWeight=FW_NORMAL;ncm.lfMessageFont.lfHeight=-12;g.fontSmall=CreateFontIndirectW(&ncm.lfMessageFont);
     HICON appIcon=static_cast<HICON>(LoadImageW(instance,MAKEINTRESOURCEW(IDI_APP),IMAGE_ICON,0,0,LR_DEFAULTSIZE));HICON appIconSmall=static_cast<HICON>(LoadImageW(instance,MAKEINTRESOURCEW(IDI_APP),IMAGE_ICON,16,16,0));
     WNDCLASSEXW prompt{sizeof(prompt),CS_DBLCLKS,PromptProc,0,0,instance,appIcon,LoadCursor(nullptr,IDC_ARROW),(HBRUSH)GetStockObject(BLACK_BRUSH),nullptr,L"OHPrompt",appIconSmall};RegisterClassExW(&prompt);

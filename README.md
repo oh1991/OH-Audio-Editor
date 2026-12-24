@@ -41,6 +41,7 @@ ctest --test-dir build-dsp -C Release --output-on-failure
 - Reproducción/pausa, parada, cursor en tiempo real y reproducción de selección.
 - Cortar, copiar, pegar, eliminar, pegar en otra ventana, historial de 20 niveles y guardar selección como.
 - Panel `Un toque` (`U`) con Normalizar, Fundido de Entrada/Salida, Invertir y Silenciar. Es mutuamente excluyente con los demás paneles y participa en los tres botones recientes.
+- En `Un toque → Control de silencios`, ajusta el umbral en dBFS y el mínimo en milisegundos. Puedes eliminar pausas, cambiar su duración o sustituirlas por un beep o un archivo. El filtro permite elegir todas las pausas o solo las inferiores o superiores al límite. Se procesa la selección o, si no hay selección, toda la pista. Usa Deshacer para revertir el cambio.
 - `Ajuste general` incorpora Resample y Playback rate (8–96 kHz), con previsualización, bypass, reset y aplicación destructiva.
 - Ajuste general, ecualizador de diez bandas, velocidad, tono, echo y reverb con bypass independiente por panel; doble clic sobre cada perilla para restaurar su valor predeterminado.
 - Ecualizador derivado del DSP operativo de Padho: bandas `31`, `62`, `125`, `250`, `500`, `1K`, `2K`, `4K`, `8K` y `16K` en ±12 dB, más Master de 0–100% para mezclar la señal seca y procesada.

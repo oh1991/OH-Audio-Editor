@@ -58,3 +58,4 @@ bool SaveAudioWithFFmpeg(const std::wstring& ffmpeg, const std::wstring& output,
                          size_t startFrame, size_t endFrame, std::wstring& error,
                          const AudioProgressCallback& progress = {}, const std::wstring& exportOptions = {});
 bool WriteFloatWav(const std::wstring& path, const float* data, size_t frames, int channels, int sampleRate);
+bool LoadPauseClip(const std::wstring&, const std::wstring&, size_t, std::vector<float>&, std::wstring&);
